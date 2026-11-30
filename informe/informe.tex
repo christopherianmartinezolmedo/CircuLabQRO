@@ -1,0 +1,622 @@
+% =====================================================================
+%  Informe del proyecto CircuLab QRO - Administración de bases de datos
+%  Compilar con XeLaTeX (dos o tres veces para generar los índices).
+%  Tipografía: Times New Roman (si no está instalada, se usa TeX Gyre Termes,
+%  que tiene el mismo diseño y las mismas métricas).
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}\setsansfont{Times New Roman}\setmonofont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}\setsansfont{TeX Gyre Termes}\setmonofont{TeX Gyre Termes}}
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\gappto\captionsspanish{%
+  \renewcommand{\contentsname}{Índice}%
+  \renewcommand{\listtablename}{Índice de tablas}%
+  \renewcommand{\listfigurename}{Índice de figuras}%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\figurename}{Figura}%
+}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{graphicx}
+\graphicspath{{../docs/}{../docs/capturas/}{../identidad/}{./}}
+\usepackage{float}
+\usepackage{array,tabularx,booktabs,longtable}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{caption}
+\captionsetup{font=normalsize,labelfont=bf}
+\usepackage{titlesec}
+\titleformat{\section}{\fontsize{14}{17}\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\fontsize{12}{15}\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection.}{0.6em}{}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage{listings}
+\lstset{basicstyle=\small\rmfamily, columns=fullflexible, keepspaces=true, breaklines=true,
+  frame=single, rulecolor=\color{gray!50}, backgroundcolor=\color{gray!6}, xleftmargin=4pt, xrightmargin=4pt,
+  keywordstyle=\bfseries, language=SQL, morekeywords={LIMIT,REFERENCES,ENGINE,AUTO_INCREMENT,ENUM,EXISTS,COALESCE,ROUND,GROUP_CONCAT},
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Ó}{{\'O}}1}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{upqrojo}{HTML}{762335}
+\definecolor{upqazul}{HTML}{1E254A}
+
+\begin{document}
+
+% ====================================================================== PORTADA
+% Se respeta la distribución de la portada institucional: marco doble, textos
+% centrados y logotipo en la misma posición.
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[upqrojo, line width=4pt] ([xshift=39pt, yshift=-39pt]current page.north west) rectangle ([xshift=-39pt, yshift=39pt]current page.south east);
+  \draw[upqazul, line width=6pt] ([xshift=44pt, yshift=-44pt]current page.north west) rectangle ([xshift=-44pt, yshift=44pt]current page.south east);
+  \node[anchor=north, inner sep=0] at ([yshift=-82pt]current page.north) {Universidad Politécnica de Querétaro};
+  \node[anchor=north, inner sep=0] at ([yshift=-110pt]current page.north) {Ingeniería en Datos e Inteligencia Artificial};
+  \node[anchor=north, inner sep=0] at ([yshift=-152pt]current page.north) {\includegraphics[width=170pt]{logo_upq.png}};
+  \node[anchor=north, inner sep=0, align=center, text width=430pt] at ([yshift=-352pt]current page.north)
+       {\fontsize{14}{18}\selectfont\bfseries CIRCULAB QRO: PLATAFORMA DE ACOPIO\\ Y RECICLAJE PARA QUERÉTARO};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-417pt]current page.north) {Materia:\\[-2pt] Administración de bases de datos};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-489pt]current page.north) {Grupo:\\[-2pt] IDIA 222};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-558pt]current page.north) {Integrantes:\\[-2pt] Martínez Olmedo Christopher Ian\\[-2pt] Moreno Gonzalez Uriel};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-632pt]current page.north) {Asesor:\\[-2pt] Andrea García Casas};
+  \node[anchor=north, inner sep=0] at ([yshift=-705pt]current page.north) {Fecha: noviembre de 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+\listoftables
+\listoffigures
+\clearpage
+
+% ====================================================================== 1
+\section{Introducción}
+
+El presente informe documenta el desarrollo de CircuLab QRO, una propuesta de software orientada a mejorar la gestión del acopio y reciclaje de residuos en el estado de Querétaro. El proyecto se realizó para la materia Administración de bases de datos y responde a la solicitud de desarrollar un software funcional, sustentado en una base de datos propia, que atienda un problema real relacionado con los Objetivos de Desarrollo Sostenible (ODS) 9, 11 y 12.
+
+El punto de partida fue el análisis de datos abiertos del Instituto Nacional de Estadística y Geografía (INEGI) y de la Secretaría de Economía, los cuales muestran que la mayor parte de los residuos que generan las unidades económicas del país termina en rellenos sanitarios, a pesar de que existe una industria del reciclaje en operación. A partir de esta necesidad se diseñó una base de datos relacional de veinte tablas, normalizada hasta la tercera forma normal, y se construyó un prototipo de escritorio en Java que permite registrar entregas de material reciclable, administrar puntos de acopio y generar estadísticas.
+
+El documento se organiza de la siguiente manera: primero se presenta la identidad del proyecto y la justificación del software; después se describen las historias de usuario, el diseño de la base de datos mediante el Modelo Entidad-Relación (MER) y el Modelo Entidad-Relación Extendido (EER), los ejemplos de consultas SQL, las evidencias del CRUD funcional y las estadísticas generadas; finalmente, se evalúa la viabilidad del software y su impacto en la industria y en los ODS. El código fuente, los scripts de la base de datos y los diagramas se encuentran disponibles en el repositorio \url{https://github.com/christopherianmartinezolmedo/CircuLabQRO}.
+
+% ====================================================================== 2
+\section{Identidad del proyecto}
+
+\subsection{Nombre}
+
+El nombre CircuLab QRO combina tres ideas: \textit{Circu}, por la economía circular, en la que los materiales regresan a la cadena productiva en lugar de desecharse; \textit{Lab}, por la intención de funcionar como un laboratorio de soluciones basadas en datos; y \textit{QRO}, abreviatura de Querétaro, que señala el alcance local del proyecto.
+
+\subsection{Logotipo}
+
+El logotipo (Figura~\ref{fig:logo}) se compone de un anillo verde en forma de letra C que se cierra con una flecha, la cual representa el ciclo del material que vuelve a utilizarse. Al centro se ubica una hoja, símbolo del cuidado del ambiente, y en el extremo inferior un punto ámbar que representa cada kilogramo que aporta un participante.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{logo.png}
+\caption{Logotipo de CircuLab QRO}
+\label{fig:logo}
+\end{figure}
+
+\subsection{Slogan}
+
+El slogan del proyecto es \textit{«Cada kilo cuenta, cada colonia suma»}. La frase transmite que la aportación individual es medible dentro del sistema y que el resultado depende de la participación de toda la comunidad.
+
+\subsection{Colores y estilo visual}
+
+La paleta de colores (Tabla~\ref{tab:paleta}) utiliza el verde como color dominante para asociar la marca con el reciclaje y el cuidado ambiental, complementado con un azul petróleo para los textos y un tono ámbar para resaltar acciones importantes. El estilo visual es limpio y plano, con fondos claros, esquinas redondeadas y botones de color sólido. La tipografía del logotipo es Montserrat, mientras que la aplicación utiliza una fuente sin serifa del sistema para facilitar la lectura.
+
+\begin{table}[H]
+\centering
+\caption{Paleta de colores de CircuLab QRO}
+\label{tab:paleta}
+\begin{tabularx}{\textwidth}{@{}l l l Y@{}}
+\toprule
+\textbf{Muestra} & \textbf{Nombre} & \textbf{Código HEX} & \textbf{Uso} \\
+\midrule
+\cellcolor[HTML]{1E8C5A} & Verde Circular & \#1E8C5A & Color principal, botón Guardar y encabezados. \\
+\cellcolor[HTML]{7BC043} & Verde Hoja & \#7BC043 & Acentos positivos y gráficas. \\
+\cellcolor[HTML]{0F4C5C} & Azul Petróleo & \#0F4C5C & Textos, encabezados de tablas y botones de búsqueda. \\
+\cellcolor[HTML]{F2A541} & Ámbar Reciclaje & \#F2A541 & Resaltados y botón Actualizar. \\
+\cellcolor[HTML]{F5F1E8} & Arena & \#F5F1E8 & Fondo general de la aplicación. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ====================================================================== 3
+\section{Justificación del software}
+
+\subsection{Problemática identificada}
+
+Los Censos Económicos 2024 muestran que, de las 328,078 unidades económicas consideradas, únicamente el 41.5~\% separó sus residuos y desechos; además, el relleno sanitario fue el destino principal de los residuos para el 75.2~\% de ellas, mientras que solo el 19.6~\% los entregó a empresas especializadas en su manejo y transporte (Instituto Nacional de Estadística y Geografía [INEGI], 2026). Estos datos indican que una proporción muy pequeña de los materiales con valor de reciclaje llega a la industria que puede aprovecharlos.
+
+Por otro lado, la industria del reciclaje sí existe y tiene presencia en el país. De acuerdo con la Secretaría de Economía (2026a), en mayo de 2026 el Directorio Estadístico Nacional de Unidades Económicas (DENUE) registraba 1,766 unidades económicas en el subsector de manejo de residuos y servicios de remediación; solo en la rama de recolección de residuos se contaban 978 establecimientos (Secretaría de Economía, 2026b). En el caso de Querétaro, una consulta al DENUE con el término «reciclaje» devolvió treinta establecimientos ubicados en ocho municipios del estado, entre ellos Querétaro, El Marqués, San Juan del Río y Corregidora (INEGI, s.f.-b).
+
+A nivel municipal, el módulo de residuos sólidos urbanos del Censo Nacional de Gobiernos Municipales y Demarcaciones Territoriales registra información sobre el servicio de recolección, el parque vehicular, los centros de acopio y el tratamiento de los residuos (INEGI, s.f.-a); estas variables sirvieron como referencia para definir las entidades de puntos de acopio y de logística de la base de datos.
+
+Al contrastar estas fuentes se identifica una necesidad concreta: existen generadores de residuos reciclables y existen empresas que los compran, pero no hay un sistema que los conecte, que registre cuánto material se entrega y que permita medir el resultado. Sin registros, tampoco es posible saber qué materiales se recuperan más, qué zonas participan menos o cuánto material se desvía de los rellenos sanitarios.
+
+\subsection{Objetivo general}
+
+Desarrollar una plataforma de gestión de acopio y reciclaje para el estado de Querétaro que registre las entregas de material reciclable en puntos de acopio, dé seguimiento a los lotes que se envían a las empresas recicladoras y genere indicadores sobre el material recuperado, con el fin de incrementar la proporción de residuos que se reincorporan a la cadena productiva.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}
+  \item Diseñar una base de datos relacional normalizada que represente a los participantes, los puntos de acopio, los materiales, las entregas, la logística de recolección y el sistema de incentivos.
+  \item Integrar información real de los recicladores de Querétaro obtenida del DENUE.
+  \item Implementar un prototipo con operaciones CRUD sobre las entregas y los puntos de acopio, conectado a la base de datos.
+  \item Generar estadísticas que apoyen la toma de decisiones de los municipios y de las empresas recicladoras.
+\end{itemize}
+
+\subsection{Alineación con los ODS}
+
+El software se alinea con tres de los ODS señalados en el proyecto (Naciones Unidas, s.f.):
+
+\begin{itemize}
+  \item \textbf{ODS 12, Producción y consumo responsables.} Contribuye a la meta de reducir de forma considerable la generación de desechos mediante actividades de prevención, reducción, reciclado y reutilización, ya que registra y promueve la entrega de materiales reciclables.
+  \item \textbf{ODS 11, Ciudades y comunidades sostenibles.} Apoya la meta de reducir el impacto ambiental de las ciudades, con especial atención a la gestión de los desechos municipales, al ofrecer información por municipio y colonia.
+  \item \textbf{ODS 9, Industria, innovación e infraestructura.} Favorece que la industria del reciclaje opere con mayor eficiencia y con procesos más limpios, al ponerla en contacto directo con los generadores y organizar la logística de recolección.
+\end{itemize}
+
+% ====================================================================== 4
+\section{Historias de usuario}
+
+Se identificaron cinco perfiles de usuario: ciudadano, escuela o empresa participante, operador de punto de acopio, coordinador municipal y empresa recicladora. La Tabla~\ref{tab:historias} resume las historias de usuario que guiaron el diseño de la base de datos y del prototipo.
+
+\begingroup
+\small
+\setstretch{1.0}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+\caption{Historias de usuario}\label{tab:historias}\\
+\toprule
+\textbf{ID} & \textbf{Rol} & \textbf{Historia} & \textbf{Criterio de aceptación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Rol} & \textbf{Historia} & \textbf{Criterio de aceptación} \\
+\midrule
+\endhead
+HU-01 & Operador de punto & Como operador, quiero registrar una entrega con varios materiales y su peso, para dejar constancia de lo que recibí. & La entrega se guarda con su detalle, solo se aceptan materiales que el punto recibe y el peso debe ser mayor que cero. \\
+HU-02 & Operador de punto & Como operador, quiero corregir o eliminar una entrega capturada por error, para mantener los registros exactos. & Al actualizar o eliminar, los puntos del participante se recalculan dentro de una transacción. \\
+HU-03 & Ciudadano & Como ciudadano, quiero acumular puntos por cada kilogramo que entrego, para canjearlos por recompensas. & Los puntos se calculan según el material y nunca dejan el saldo en negativo. \\
+HU-04 & Escuela o empresa & Como institución, quiero consultar el historial de mis entregas, para reportar mi aportación ambiental. & La búsqueda por nombre muestra fecha, punto, materiales, kilogramos y puntos. \\
+HU-05 & Coordinador municipal & Como coordinador, quiero dar de alta, modificar y desactivar puntos de acopio, para ampliar la cobertura en el estado. & Un punto con entregas registradas no puede eliminarse; en su lugar se marca como inactivo. \\
+HU-06 & Coordinador municipal & Como coordinador, quiero ver los kilogramos recuperados por material, municipio y mes, para tomar decisiones. & El panel de estadísticas se actualiza con la información vigente de la base de datos. \\
+HU-07 & Empresa recicladora & Como reciclador, quiero conocer los lotes cerrados pendientes de recolección, para programar mis rutas. & La consulta muestra los lotes cerrados sin recolección realizada, con punto, material y peso. \\
+HU-08 & Empresa recicladora & Como reciclador, quiero registrar el peso recibido en cada recolección, para conocer la merma. & Cada lote tiene como máximo una recolección y el peso recibido no puede ser negativo. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+% ====================================================================== 5
+\section{Diseño de la base de datos}
+
+\subsection{Descripción general}
+
+La base de datos \texttt{circulab\_qro} se implementó en MySQL 8 con el motor InnoDB y el conjunto de caracteres utf8mb4. Está formada por veinte tablas, tres vistas para estadísticas y tres índices de apoyo. La Tabla~\ref{tab:diccionario} presenta el diccionario resumido de las tablas.
+
+\begingroup
+\small
+\setstretch{1.0}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.6cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\caption{Diccionario resumido de las tablas}\label{tab:diccionario}\\
+\toprule
+\textbf{N.º} & \textbf{Tabla} & \textbf{Llave primaria} & \textbf{Llaves foráneas} & \textbf{Descripción} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{N.º} & \textbf{Tabla} & \textbf{Llave primaria} & \textbf{Llaves foráneas} & \textbf{Descripción} \\
+\midrule
+\endhead
+1 & municipio & municipio\_id & -- & Los 18 municipios de Querétaro con su clave INEGI. \\
+2 & colonia & colonia\_id & municipio\_id & Colonias y código postal. \\
+3 & participante & participante\_id & colonia\_id & Supertipo con los datos comunes y el saldo de puntos. \\
+4 & ciudadano & participante\_id & participante\_id & Subtipo: persona física. \\
+5 & escuela & participante\_id & participante\_id & Subtipo: institución educativa (clave CCT). \\
+6 & empresa & participante\_id & participante\_id & Subtipo: unidad económica (RFC). \\
+7 & categoria\_material & categoria\_id & -- & Plástico, papel y cartón, vidrio, metal, etc. \\
+8 & tipo\_material & material\_id & categoria\_id & Material específico y puntos por kilogramo. \\
+9 & punto\_acopio & punto\_id & colonia\_id & Puntos fijos y móviles, con capacidad. \\
+10 & horario\_punto & horario\_id & punto\_id & Horario de atención por día de la semana. \\
+11 & punto\_material & (punto\_id, material\_id) & punto\_id, material\_id & Relación M:N de materiales aceptados. \\
+12 & reciclador & reciclador\_id & municipio\_id & Recicladores tomados del DENUE. \\
+13 & reciclador\_material & (reciclador\_id, material\_id) & reciclador\_id, material\_id & Relación M:N con el precio por kilogramo. \\
+14 & vehiculo & vehiculo\_id & reciclador\_id & Flota de cada reciclador. \\
+15 & entrega & entrega\_id & participante\_id, punto\_id & Entrega realizada en un punto de acopio. \\
+16 & detalle\_entrega & (entrega\_id, material\_id) & entrega\_id, material\_id & Peso entregado por material (M:N). \\
+17 & lote & lote\_id & punto\_id, material\_id & Material acumulado en un punto. \\
+18 & recoleccion & recoleccion\_id & lote\_id, reciclador\_id, vehiculo\_id & Traslado de un lote al reciclador (1:1 con lote). \\
+19 & recompensa & recompensa\_id & -- & Catálogo de incentivos. \\
+20 & canje & canje\_id & participante\_id, recompensa\_id & Recompensas canjeadas. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Normalización}
+
+El diseño se normalizó hasta la tercera forma normal (3FN):
+
+\begin{itemize}
+  \item \textbf{Primera forma normal.} Todos los atributos son atómicos. Una entrega puede incluir varios materiales; en lugar de guardar una lista en una columna, cada material se registra como una fila de \texttt{detalle\_entrega}. Del mismo modo, los horarios de un punto de acopio se separaron en \texttt{horario\_punto}.
+  \item \textbf{Segunda forma normal.} En las tablas con llave compuesta, cada atributo depende de la llave completa. En \texttt{detalle\_entrega}, el peso depende de la entrega y del material a la vez; el nombre del material no se repite ahí, sino que se obtiene de \texttt{tipo\_material}. En \texttt{reciclador\_material}, el precio depende del reciclador y del material.
+  \item \textbf{Tercera forma normal.} No existen dependencias transitivas. El municipio no se guarda en el participante ni en el punto de acopio, ya que se deduce de la colonia; la categoría de un material se obtiene a partir de \texttt{tipo\_material} y no se repite en las entregas.
+\end{itemize}
+
+Como única redundancia controlada, la tabla \texttt{participante} conserva el saldo de \texttt{puntos\_acumulados} y \texttt{entrega} almacena los \texttt{puntos\_otorgados}. Se decidió así porque los puntos por kilogramo de un material pueden cambiar con el tiempo y la entrega debe conservar el valor con el que se calculó. Ambos valores se mantienen consistentes mediante transacciones en el prototipo.
+
+\subsection{Modelo Entidad-Relación (MER)}
+
+El MER se elaboró en notación de Chen: los rectángulos representan entidades, los rombos representan relaciones, las elipses representan atributos (la llave primaria aparece subrayada) y las etiquetas 1, N y M indican la cardinalidad. Por su tamaño, el modelo se dividió en cuatro módulos (Figuras~\ref{fig:mer1} a~\ref{fig:mer4}); las entidades en gris pertenecen a otro módulo y se muestran solo como referencia. Las llaves foráneas no se dibujan como atributos, porque en el modelo conceptual quedan representadas por las relaciones.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.66\textheight]{MER_1_ubicacion_participantes.pdf}
+\caption{MER, módulo 1: ubicación y participantes}
+\label{fig:mer1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{MER_2_puntos_materiales.pdf}
+\caption{MER, módulo 2: puntos de acopio y materiales}
+\label{fig:mer2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{MER_3_entregas_recompensas.pdf}
+\caption{MER, módulo 3: entregas y recompensas}
+\label{fig:mer3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{MER_4_logistica.pdf}
+\caption{MER, módulo 4: logística de reciclaje}
+\label{fig:mer4}
+\end{figure}
+
+Las relaciones más relevantes son las siguientes: un municipio contiene muchas colonias (1:N); un participante realiza muchas entregas (1:N); una entrega contiene muchos materiales y un material aparece en muchas entregas (M:N, con el atributo \texttt{peso\_kg}); un reciclador compra muchos materiales y un material es comprado por muchos recicladores (M:N, con el atributo \texttt{precio\_kg}); y un lote se recolecta en una sola recolección (1:1).
+
+\subsection{Modelo Entidad-Relación Extendido (EER)}
+
+El EER (Figura~\ref{fig:eer}) muestra el modelo lógico completo: cada tabla con sus columnas, tipos de datos, llaves primarias (PK) y foráneas (FK), así como la cardinalidad de cada relación en notación de pata de gallo. Las tablas se agruparon por área funcional.
+
+El elemento extendido principal es la \textbf{especialización} de la entidad \texttt{participante} en los subtipos \texttt{ciudadano}, \texttt{escuela} y \texttt{empresa}. Se trata de una especialización \textbf{total}, porque todo participante debe pertenecer a un subtipo, y \textbf{disjunta} (marcada con la letra d), porque un participante no puede pertenecer a dos subtipos a la vez. El atributo discriminador es \texttt{tipo\_participante}. Para su implementación se eligió la estrategia de una tabla por subtipo: cada subtipo usa como llave primaria la misma \texttt{participante\_id}, que a la vez es llave foránea hacia el supertipo con eliminación en cascada. De esta forma, los atributos comunes (correo, colonia, puntos) se guardan una sola vez y cada subtipo conserva solo sus atributos propios, como la clave CCT de una escuela o el RFC de una empresa.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.8\textheight]{EER.pdf}
+\caption{Modelo Entidad-Relación Extendido de la base de datos \texttt{circulab\_qro}}
+\label{fig:eer}
+\end{figure}
+
+\subsection{Restricciones e integridad}
+
+Además de las llaves primarias y foráneas, la base de datos aplica las siguientes reglas:
+
+\begin{itemize}
+  \item \textbf{Restricciones UNIQUE} sobre datos que no deben repetirse: correo del participante, clave CCT, RFC, placas de vehículo y la combinación de punto y día en los horarios.
+  \item \textbf{Restricciones CHECK} para validar dominios: pesos y capacidades mayores que cero, saldo de puntos no negativo, día de la semana entre 1 y 7, hora de cierre posterior a la de apertura, código postal de cinco dígitos y coordenadas geográficas válidas.
+  \item \textbf{Acciones referenciales}: \texttt{ON DELETE CASCADE} en las tablas dependientes (detalle de entrega, horarios y subtipos) y \texttt{ON DELETE RESTRICT} en los catálogos, para impedir, por ejemplo, que se borre un punto de acopio con entregas registradas.
+  \item \textbf{Campos ENUM} para los valores fijos, como el tipo de participante, el tipo de punto o el estado de un lote.
+\end{itemize}
+
+\subsection{Origen de los datos de ejemplo}
+
+El script de datos de ejemplo combina información real y datos sintéticos. Los 18 municipios de Querétaro se registraron con su clave oficial del INEGI y los 30 recicladores provienen de la consulta al DENUE descrita en la justificación (INEGI, s.f.-b). El resto de los registros (45 participantes, 10 puntos de acopio, 323 entregas con 631 renglones de detalle, 162 lotes, 149 recolecciones y 22 canjes) se generó con un programa en Python con semilla fija, de modo que el resultado es reproducible. Los nombres de personas y escuelas, así como las claves CCT y los RFC, son ficticios.
+
+% ====================================================================== 6
+\section{Prototipo funcional}
+
+\subsection{Arquitectura}
+
+El prototipo es una aplicación de escritorio desarrollada en Java 17 con la biblioteca gráfica Swing y gestionada con Maven. La conexión a MySQL se realiza mediante JDBC con el controlador MySQL Connector/J. El código se organizó en cuatro paquetes:
+
+\begin{itemize}
+  \item \texttt{conexion}: obtiene la conexión a la base de datos.
+  \item \texttt{modelo}: clases que representan los datos (entrega, detalle de entrega, punto de acopio).
+  \item \texttt{dao}: objetos de acceso a datos con las sentencias SQL parametrizadas (\texttt{PreparedStatement}), lo que evita la inyección de SQL.
+  \item \texttt{vista}: ventanas y paneles de la interfaz con la identidad visual del proyecto.
+\end{itemize}
+
+La aplicación cuenta con tres pestañas: Entregas, Puntos de acopio y Estadísticas. El CRUD de entregas es el más completo, ya que cada operación modifica varias tablas dentro de una transacción: al registrar una entrega se insertan la entrega y su detalle, se calculan los puntos según el material y se actualiza el saldo del participante; si cualquiera de los pasos falla, se ejecuta un \texttt{ROLLBACK} y la base de datos queda sin cambios.
+
+\subsection{Evidencias del CRUD}
+
+Las Figuras~\ref{fig:create} a~\ref{fig:integridad} muestran la aplicación conectada a la base de datos durante cada una de las operaciones.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{02_create_formulario.png}
+\caption{Crear: captura de una entrega con dos materiales (PET y cartón)}
+\label{fig:create}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{03_create_confirmacion.png}
+\caption{Crear: confirmación del registro y de los puntos otorgados}
+\label{fig:create2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{04_read_busqueda.png}
+\caption{Leer: búsqueda de las entregas de un participante; la entrega 324 es la recién creada}
+\label{fig:read}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{05_update_formulario.png}
+\caption{Actualizar: se agrega aluminio a la entrega seleccionada y se modifican las observaciones}
+\label{fig:update}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{07_update_resultado.png}
+\caption{Actualizar: la entrega muestra el nuevo total de 46.70 kg y los puntos recalculados}
+\label{fig:update2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{08_delete_confirmar.png}
+\caption{Eliminar: confirmación antes de borrar la entrega}
+\label{fig:delete}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{10_delete_resultado.png}
+\caption{Eliminar: la entrega 324 ya no aparece en la consulta}
+\label{fig:delete2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{13_puntos_confirmacion.png}
+\caption{CRUD de puntos de acopio: alta del punto «Punto Limpio UPQ»}
+\label{fig:puntos}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{14_puntos_integridad.png}
+\caption{Integridad referencial: la base de datos impide eliminar un punto de acopio con entregas registradas}
+\label{fig:integridad}
+\end{figure}
+
+% ====================================================================== 7
+\section{Ejemplos de consultas SQL}
+
+A continuación se presentan algunas de las consultas incluidas en el archivo \texttt{03\_consultas.sql}, junto con los resultados obtenidos sobre los datos de ejemplo.
+
+\subsection{Kilogramos recuperados por categoría de material}
+
+Esta consulta combina tres tablas y agrupa los pesos por categoría. Sus resultados se muestran en la Tabla~\ref{tab:q1}.
+
+\begin{lstlisting}
+SELECT cm.nombre AS categoria, ROUND(SUM(de.peso_kg), 2) AS total_kg
+FROM detalle_entrega de
+JOIN tipo_material tm      ON tm.material_id  = de.material_id
+JOIN categoria_material cm ON cm.categoria_id = tm.categoria_id
+GROUP BY cm.nombre
+ORDER BY total_kg DESC;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Resultado: kilogramos recuperados por categoría}
+\label{tab:q1}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Categoría} & \textbf{Total (kg)} \\
+\midrule
+Papel y cartón & 2,144.86 \\
+Metal & 1,479.54 \\
+Vidrio & 1,022.02 \\
+Plástico & 929.58 \\
+Otros & 382.83 \\
+Electrónicos & 223.37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Aportación por tipo de participante}
+
+La consulta aprovecha el atributo discriminador de la especialización para comparar a ciudadanos, escuelas y empresas (Tabla~\ref{tab:q2}).
+
+\begin{lstlisting}
+SELECT p.tipo_participante,
+       COUNT(DISTINCT p.participante_id) AS participantes,
+       ROUND(SUM(de.peso_kg), 2)         AS total_kg,
+       ROUND(SUM(de.peso_kg) / COUNT(DISTINCT p.participante_id), 2) AS kg_por_participante
+FROM participante p
+JOIN entrega e          ON e.participante_id = p.participante_id
+JOIN detalle_entrega de ON de.entrega_id    = e.entrega_id
+GROUP BY p.tipo_participante;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Resultado: aportación por tipo de participante}
+\label{tab:q2}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Tipo} & \textbf{Participantes} & \textbf{Total (kg)} & \textbf{Kg por participante} \\
+\midrule
+Ciudadano & 30 & 1,512.99 & 50.43 \\
+Escuela & 8 & 1,643.07 & 205.38 \\
+Empresa & 7 & 3,026.14 & 432.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Recicladores que compran PET}
+
+Esta consulta recorre la relación M:N entre recicladores y materiales para ordenar a los compradores de PET por el precio que ofrecen (Tabla~\ref{tab:q3}).
+
+\begin{lstlisting}
+SELECT r.nombre AS reciclador, m.nombre AS municipio, rm.precio_kg
+FROM reciclador r
+JOIN municipio m            ON m.municipio_id   = r.municipio_id
+JOIN reciclador_material rm ON rm.reciclador_id = r.reciclador_id
+JOIN tipo_material tm       ON tm.material_id   = rm.material_id
+WHERE tm.nombre = 'PET'
+ORDER BY rm.precio_kg DESC
+LIMIT 5;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Resultado: recicladores que compran PET (precios de ejemplo)}
+\label{tab:q3}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Reciclador (DENUE)} & \textbf{Municipio} & \textbf{Precio (\$/kg)} \\
+\midrule
+Reciclaje de Plástico Sin Nombre & Querétaro & 4.74 \\
+Rexme Reciclaje Industrial & El Marqués & 4.53 \\
+Compra Venta Reciclaje de PET & San Juan del Río & 4.45 \\
+Centro de Reciclaje El Zorro & Querétaro & 4.38 \\
+Centro de Transferencia y Captación de Reciclaje de San Juan & San Juan del Río & 4.12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lotes cerrados pendientes de recolección}
+
+La consulta utiliza una subconsulta con \texttt{NOT EXISTS} para localizar los lotes que ya se cerraron, pero que aún no tienen una recolección realizada. Con los datos de ejemplo devuelve quince lotes, correspondientes al cierre de octubre.
+
+\begin{lstlisting}
+SELECT l.lote_id, pa.nombre AS punto, tm.nombre AS material,
+       l.peso_total_kg, l.fecha_cierre
+FROM lote l
+JOIN punto_acopio pa  ON pa.punto_id    = l.punto_id
+JOIN tipo_material tm ON tm.material_id = l.material_id
+WHERE l.estado = 'CERRADO'
+  AND NOT EXISTS (SELECT 1 FROM recoleccion r
+                  WHERE r.lote_id = l.lote_id AND r.estado = 'REALIZADA');
+\end{lstlisting}
+
+\subsection{Recompensas más canjeadas}
+
+Con un \texttt{LEFT JOIN} se incluyen también las recompensas que no se han canjeado (Tabla~\ref{tab:q5}).
+
+\begin{lstlisting}
+SELECT rc.nombre, COUNT(c.canje_id) AS canjes, SUM(c.puntos_usados) AS puntos_usados
+FROM recompensa rc
+LEFT JOIN canje c ON c.recompensa_id = rc.recompensa_id
+GROUP BY rc.recompensa_id, rc.nombre
+ORDER BY canjes DESC;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Resultado: recompensas más canjeadas}
+\label{tab:q5}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Recompensa} & \textbf{Canjes} & \textbf{Puntos usados} \\
+\midrule
+Bolsa reutilizable CircuLab & 11 & 3,300 \\
+Descuento 10~\% en transporte público & 5 & 3,500 \\
+Planta nativa de Querétaro & 3 & 1,500 \\
+Pase a museo municipal & 2 & 800 \\
+Termo de acero inoxidable & 1 & 900 \\
+Kit de composta doméstica & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ====================================================================== 8
+\section{Estadísticas generadas}
+
+La pestaña de estadísticas (Figura~\ref{fig:estadisticas}) se alimenta de las vistas \texttt{v\_kg\_por\_material}, \texttt{v\_kg\_por\_municipio} y \texttt{v\_participante\_nombre}. Presenta cuatro indicadores generales, dos gráficas de barras y dos tablas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{15_estadisticas.png}
+\caption{Panel de estadísticas del prototipo}
+\label{fig:estadisticas}
+\end{figure}
+
+Con los datos de ejemplo, el sistema registra 6,182.2 kg de material recuperado en 323 entregas y 134 recolecciones realizadas. El papel y el cartón representan la categoría con mayor volumen, seguidos por los metales. El municipio de Querétaro concentra la mayoría de las entregas, lo que indica que los municipios con menos participación, como San Juan del Río y Tequisquiapan, son candidatos para nuevas campañas o puntos móviles. Asimismo, aunque los ciudadanos son mayoría, las empresas aportan en promedio ocho veces más kilogramos por participante, por lo que vincular a más empresas tendría un efecto mayor en el volumen recuperado.
+
+% ====================================================================== 9
+\section{Evaluación de la viabilidad}
+
+\subsection{Viabilidad técnica}
+
+El proyecto es viable técnicamente porque utiliza herramientas maduras, documentadas y de uso extendido: MySQL Community Server, Java, Swing y Maven. El prototipo ya demuestra las funciones centrales (registro de entregas con transacciones, administración de puntos de acopio y estadísticas). Para una versión en producción se requeriría migrar la interfaz a una aplicación web o móvil, agregar autenticación con roles y desplegar la base de datos en un servidor accesible para los puntos de acopio. El modelo de datos no necesitaría cambios importantes, ya que contempla desde ahora la logística y los incentivos.
+
+\subsection{Viabilidad económica}
+
+Los costos de licenciamiento son nulos, ya que todas las herramientas empleadas son gratuitas o de código abierto. Los costos principales de operación serían el alojamiento de la base de datos en un servidor, el dominio y el personal de los puntos de acopio. Estos costos pueden cubrirse mediante convenios con los municipios, que ya destinan recursos al manejo de residuos, y con las empresas recicladoras, que obtienen un suministro más constante de material. Las recompensas pueden financiarse con patrocinios de empresas participantes que buscan cumplir metas de responsabilidad ambiental.
+
+\subsection{Viabilidad social}
+
+El sistema reduce la principal barrera para reciclar, que es no saber dónde ni cómo entregar los materiales, y ofrece un incentivo tangible mediante los puntos y recompensas. Las escuelas pueden utilizarlo como herramienta de educación ambiental y las empresas, como evidencia de sus acciones de sostenibilidad. Además, al ordenar la logística, el proyecto puede dignificar el trabajo de las personas que se dedican a la recolección y comercialización de materiales reciclables. El principal riesgo social es la baja participación inicial, que puede mitigarse con puntos móviles en colonias y campañas en escuelas.
+
+% ====================================================================== 10
+\section{Análisis de impacto en la industria y en los ODS}
+
+En la industria, CircuLab QRO funciona como un intermediario de información entre los generadores de residuos y las empresas recicladoras registradas en el DENUE. Para los recicladores, el beneficio es contar con lotes de material ya clasificado por tipo, con peso conocido y una fecha de recolección programada, lo que reduce los costos de búsqueda y transporte. Para las empresas generadoras, el sistema ofrece un registro verificable de los materiales que entregan, útil para sus reportes ambientales.
+
+En relación con los ODS, el impacto puede medirse directamente con la base de datos. Para el ODS 12, el indicador principal es la cantidad de kilogramos desviados del relleno sanitario por material. Para el ODS 11, la información por municipio y colonia permite detectar zonas con baja participación y orientar las políticas de gestión de residuos municipales. Para el ODS 9, el registro de recolecciones, vehículos y precios permite a la industria del reciclaje planear su capacidad y operar con mayor eficiencia. Si el sistema lograra que una fracción de las unidades económicas que hoy envían sus residuos al relleno sanitario los canalizara a los recicladores, el beneficio ambiental y económico para el estado sería considerable.
+
+% ====================================================================== 11
+\section{Conclusiones}
+
+El desarrollo de CircuLab QRO permitió aplicar los contenidos de la materia a un problema real y medible. El análisis de datos abiertos del INEGI y de la Secretaría de Economía mostró que la mayor parte de los residuos de las unidades económicas termina en rellenos sanitarios, aunque existe una industria del reciclaje en el estado, y esta brecha justificó la creación del software.
+
+La base de datos resultante cuenta con veinte tablas normalizadas hasta la tercera forma normal, una especialización total y disjunta documentada en el modelo extendido, restricciones de integridad y vistas para estadísticas. El MER y el EER coinciden con el script de creación, ya que los diagramas se generaron directamente a partir de la estructura implementada. El prototipo en Java demuestra que la base de datos soporta las operaciones del negocio: el CRUD de entregas mantiene la consistencia de los puntos de los participantes mediante transacciones, y la base de datos rechaza operaciones que violarían la integridad referencial.
+
+Como trabajo futuro, se propone migrar el prototipo a una aplicación web con acceso por roles, incorporar los módulos de recolección y canje en la interfaz, y conectar el sistema con fuentes de datos actualizadas automáticamente, como el DENUE, para mantener vigente el catálogo de recicladores.
+
+% ====================================================================== Referencias
+\clearpage
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+
+\begingroup
+\setlength{\parindent}{-1.27cm}
+\setlength{\leftskip}{1.27cm}
+\setlength{\parskip}{8pt}
+
+Instituto Nacional de Estadística y Geografía. (s.f.-a). \textit{Censo Nacional de Gobiernos Municipales y Demarcaciones Territoriales de la Ciudad de México 2023. Módulo 7: Residuos sólidos urbanos} [Documentación del conjunto de datos]. \url{https://www.inegi.org.mx/rnm/index.php/catalog/997/pdf-documentation}
+
+Instituto Nacional de Estadística y Geografía. (s.f.-b). \textit{Directorio Estadístico Nacional de Unidades Económicas (DENUE)} [Base de datos]. Recuperado el 30 de noviembre de 2026, de \url{https://www.inegi.org.mx/app/mapa/denue/}
+
+Instituto Nacional de Estadística y Geografía. (2026). \textit{Estadísticas a propósito del medio ambiente} [Comunicado de prensa núm. 30/26]. \url{https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2026/EAP_medioamb_26.pdf}
+
+Naciones Unidas. (s.f.). \textit{Objetivos de Desarrollo Sostenible}. \url{https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/}
+
+Secretaría de Economía. (2026a). \textit{Manejo de residuos y servicios de remediación (subsector 562)}. Data México. \url{https://www.economia.gob.mx/datamexico/es/profile/industry/waste-management-and-remediation-services}
+
+Secretaría de Economía. (2026b). \textit{Recolección de residuos (rama 5621)}. Data México. \url{https://www.economia.gob.mx/es/profile/industry/5621}
+
+\endgroup
+
+\end{document}

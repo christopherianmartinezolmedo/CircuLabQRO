@@ -4,3 +4,11 @@ out/
 .idea/
 *.iml
 .DS_Store
+# LaTeX
+informe/*.aux
+informe/*.log
+informe/*.out
+informe/*.toc
+informe/*.lof
+informe/*.lot
+informe/*.synctex.gz
