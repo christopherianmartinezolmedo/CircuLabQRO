@@ -1,0 +1,4 @@
+Proyecto: CircuLab QRO - Plataforma de acopio y reciclaje para Querétaro
+Integrantes:
+- Martínez Olmedo Christopher Ian
+- Moreno Gonzalez Uriel

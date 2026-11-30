@@ -20,6 +20,7 @@ Según los Censos Económicos 2024 del INEGI, el **75.2 %** de las unidades econ
 
 ```
 CircuLabQRO/
+├── PADB/                        # Entrega del MER (PDF) y estructura (.sql)
 ├── database/
 │   ├── 01_estructura.sql        # Crea la base circulab_qro: 20 tablas, 3 vistas, índices y restricciones
 │   ├── 02_datos_ejemplo.sql     # Datos de ejemplo (recicladores reales del DENUE + datos sintéticos)

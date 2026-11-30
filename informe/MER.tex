@@ -1,0 +1,208 @@
+% =====================================================================
+%  Modelo Entidad-Relación (MER) - CircuLab QRO
+%  Compilar con XeLaTeX dos veces. Las tablas de entidades se generan con
+%  scripts/tablas_mer.py a partir de la base de datos real.
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}\setsansfont{Times New Roman}\setmonofont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}\setsansfont{TeX Gyre Termes}\setmonofont{TeX Gyre Termes}}
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\gappto\captionsspanish{%
+  \renewcommand{\contentsname}{Índice}%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\figurename}{Figura}%
+}
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{catchfile}
+\usepackage{array,booktabs,longtable}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{caption}
+\captionsetup{labelfont=bf}
+\usepackage{titlesec}
+\titleformat{\section}{\fontsize{14}{17}\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\fontsize{12}{15}\bfseries}{\thesubsection.}{0.6em}{}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\definecolor{upqrojo}{HTML}{762335}
+\definecolor{upqazul}{HTML}{1E254A}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ====================================================================== PORTADA
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[upqrojo, line width=4pt] ([xshift=39pt, yshift=-39pt]current page.north west) rectangle ([xshift=-39pt, yshift=39pt]current page.south east);
+  \draw[upqazul, line width=6pt] ([xshift=44pt, yshift=-44pt]current page.north west) rectangle ([xshift=-44pt, yshift=44pt]current page.south east);
+  \node[anchor=north, inner sep=0] at ([yshift=-82pt]current page.north) {Universidad Politécnica de Querétaro};
+  \node[anchor=north, inner sep=0] at ([yshift=-110pt]current page.north) {Ingeniería en Datos e Inteligencia Artificial};
+  \node[anchor=north, inner sep=0] at ([yshift=-152pt]current page.north) {\includegraphics[width=170pt]{logo_upq.png}};
+  \node[anchor=north, inner sep=0, align=center, text width=430pt] at ([yshift=-352pt]current page.north)
+       {\fontsize{14}{18}\selectfont\bfseries MODELO ENTIDAD-RELACIÓN (MER)\\ PROYECTO CIRCULAB QRO};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-417pt]current page.north) {Materia:\\[-2pt] Administración de bases de datos};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-489pt]current page.north) {Grupo:\\[-2pt] IDIA 222};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-558pt]current page.north) {Integrantes:\\[-2pt] Martínez Olmedo Christopher Ian\\[-2pt] Moreno Gonzalez Uriel};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-632pt]current page.north) {Asesor:\\[-2pt] Andrea García Casas};
+  \node[anchor=north, inner sep=0] at ([yshift=-705pt]current page.north) {Fecha: noviembre de 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+% ====================================================================== 1
+\section{Descripción del proyecto y alcance del modelo}
+
+CircuLab QRO es una plataforma de acopio y reciclaje para el estado de Querétaro. El software conecta a quienes generan residuos reciclables (ciudadanos, escuelas y empresas) con los puntos de acopio y con las empresas recicladoras registradas en el Directorio Estadístico Nacional de Unidades Económicas (DENUE) del INEGI. Registra cada kilogramo entregado, otorga puntos canjeables por recompensas y genera estadísticas por material y por municipio. El proyecto se alinea con los Objetivos de Desarrollo Sostenible 9, 11 y 12.
+
+El modelo de datos se diseñó a partir de los procesos del software, que se resumen a continuación:
+
+\begin{enumerate}
+  \item \textbf{Registro de participantes:} ciudadanos, escuelas y empresas se registran con su ubicación (colonia y municipio).
+  \item \textbf{Administración de puntos de acopio:} alta, modificación y baja de puntos fijos y móviles, con sus horarios y los materiales que aceptan.
+  \item \textbf{Registro de entregas:} un participante entrega uno o varios materiales en un punto; el sistema guarda el peso de cada material y calcula los puntos obtenidos.
+  \item \textbf{Logística de reciclaje:} el material se agrupa en lotes por punto y tipo de material; cada lote se envía a un reciclador en una recolección con un vehículo.
+  \item \textbf{Incentivos:} los participantes canjean sus puntos por recompensas.
+  \item \textbf{Estadísticas:} kilogramos recuperados por material, municipio, mes y tipo de participante.
+\end{enumerate}
+
+El resultado es un modelo de \textbf{20 entidades} implementado en MySQL en la base de datos \texttt{circulab\_qro}. El MER y el script \texttt{CircuLabQRO\_estructura.sql} coinciden tabla por tabla, ya que el diagrama y las tablas de este documento se generaron leyendo la estructura de la base de datos creada con dicho script.
+
+\subsection{Notación del diagrama}
+
+\begin{itemize}
+  \item Cada entidad se representa con un recuadro que contiene todos sus atributos y su tipo de dato.
+  \item \textbf{PK} (fondo ámbar y nombre subrayado) indica la llave primaria; \textbf{FK} (fondo verde claro) indica una llave foránea; \textbf{PK, FK} indica una llave que cumple ambas funciones.
+  \item Las líneas representan relaciones. Junto a cada línea aparece el nombre de la relación y su cardinalidad (1:1, 1:N o N:1).
+  \item Los extremos de las líneas siguen la notación de pata de gallo: dos barras significan «uno y solo uno»; un círculo con pata de gallo significa «cero o muchos»; un círculo con barra significa «cero o uno».
+  \item El círculo con la letra «d» representa la especialización disjunta de la entidad \texttt{participante}; la línea gruesa indica que la especialización es total.
+\end{itemize}
+
+% ====================================================================== 2
+\section{Diagrama Entidad-Relación}
+
+En la siguiente página se presenta el diagrama completo. Debido al número de entidades, se incluye en una página de mayor tamaño; al tratarse de un gráfico vectorial, puede ampliarse en el visor de PDF sin perder calidad. Las entidades se agruparon por área funcional: ubicación, participantes, puntos y materiales, operación e incentivos, y logística.
+
+\includepdf[pages=1, fitpaper=true]{../docs/MER_completo.pdf}
+
+% ====================================================================== 3
+\section{Entidades, atributos y justificación}
+
+La Tabla~\ref{tab:entidades} describe cada entidad, sus atributos y el proceso del software que justifica su existencia. La llave primaria aparece subrayada.
+
+\begingroup
+\small
+\setstretch{1.0}
+\CatchFileDef{\tablasmer}{mer_tablas.tex}{}
+\begin{longtable}{@{}L{0.5cm}L{3.3cm}L{5.6cm}L{6.1cm}@{}}
+\caption{Entidades del modelo y su justificación}\label{tab:entidades}\\
+\toprule
+\textbf{N.º} & \textbf{Entidad} & \textbf{Atributos} & \textbf{Justificación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{N.º} & \textbf{Entidad} & \textbf{Atributos} & \textbf{Justificación} \\
+\midrule
+\endhead
+\tablasmer
+\bottomrule
+\end{longtable}
+\endgroup
+
+% ====================================================================== 4
+\section{Relaciones y cardinalidades}
+
+La Tabla~\ref{tab:relaciones} presenta cada relación entre la entidad A y la entidad B, su cardinalidad y la llave foránea que la implementa. En las relaciones 1:N, la llave foránea se ubica en la entidad del lado «muchos». Las tres relaciones de muchos a muchos se resolvieron con entidades intermedias que, además, almacenan un atributo propio de la relación.
+
+\begingroup
+\small
+\setstretch{1.0}
+\begin{longtable}{@{}L{2.2cm}L{2.5cm}L{2.5cm}L{1.3cm}L{6.9cm}@{}}
+\caption{Relaciones del modelo}\label{tab:relaciones}\\
+\toprule
+\textbf{Relación} & \textbf{Entidad A} & \textbf{Entidad B} & \textbf{Card.} & \textbf{Regla de negocio y llave foránea} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Relación} & \textbf{Entidad A} & \textbf{Entidad B} & \textbf{Card.} & \textbf{Regla de negocio y llave foránea} \\
+\midrule
+\endhead
+\multicolumn{5}{@{}l}{\textit{Ubicación y participantes}} \\
+contiene & municipio & colonia & 1:N & Un municipio contiene muchas colonias; cada colonia pertenece a un solo municipio. FK \texttt{colonia.municipio\_id}. \\
+reside en & colonia & participante & 1:N & Cada participante reside en una colonia; en una colonia viven muchos participantes. FK \texttt{participante.colonia\_id}. \\
+es un & participante & ciudadano / escuela / empresa & 1:1 & Especialización total y disjunta: cada participante es exactamente de un tipo, indicado por \texttt{tipo\_participante}. La PK de cada subtipo es también FK hacia \texttt{participante}. \\
+\multicolumn{5}{@{}l}{\textit{Puntos de acopio y materiales}} \\
+se ubica en & colonia & punto\_acopio & 1:N & Cada punto de acopio está en una colonia. FK \texttt{punto\_acopio.colonia\_id}. \\
+tiene & punto\_acopio & horario\_punto & 1:N & Un punto tiene un horario por cada día que abre (máximo uno por día). FK \texttt{horario\_punto.punto\_id}. \\
+clasifica & categoria\_material & tipo\_material & 1:N & Cada material pertenece a una categoría. FK \texttt{tipo\_material.categoria\_id}. \\
+acepta & punto\_acopio & tipo\_material & M:N & Un punto acepta muchos materiales y un material se acepta en muchos puntos. Se resuelve con \texttt{punto\_material} (PK compuesta \texttt{punto\_id}, \texttt{material\_id}). \\
+\multicolumn{5}{@{}l}{\textit{Entregas e incentivos}} \\
+realiza & participante & entrega & 1:N & Un participante realiza muchas entregas; cada entrega es de un solo participante. FK \texttt{entrega.participante\_id}. \\
+recibe & punto\_acopio & entrega & 1:N & Cada entrega se hace en un punto de acopio. FK \texttt{entrega.punto\_id}. \\
+contiene & entrega & tipo\_material & M:N & Una entrega contiene muchos materiales y un material aparece en muchas entregas. Se resuelve con \texttt{detalle\_entrega}, que guarda el atributo \texttt{peso\_kg}. \\
+efectúa & participante & canje & 1:N & Un participante efectúa muchos canjes. FK \texttt{canje.participante\_id}. \\
+se canjea en & recompensa & canje & 1:N & Una recompensa se canjea muchas veces. FK \texttt{canje.recompensa\_id}. \\
+\multicolumn{5}{@{}l}{\textit{Logística de reciclaje}} \\
+opera en & municipio & reciclador & 1:N & Cada reciclador se ubica en un municipio. FK \texttt{reciclador.municipio\_id}. \\
+compra & reciclador & tipo\_material & M:N & Un reciclador compra muchos materiales y un material lo compran muchos recicladores. Se resuelve con \texttt{reciclador\_material}, que guarda \texttt{precio\_kg}. \\
+posee & reciclador & vehiculo & 1:N & Un reciclador posee muchos vehículos. FK \texttt{vehiculo.reciclador\_id}. \\
+acumula & punto\_acopio & lote & 1:N & En un punto se acumulan muchos lotes. FK \texttt{lote.punto\_id}. \\
+agrupa & tipo\_material & lote & 1:N & Cada lote contiene un solo tipo de material. FK \texttt{lote.material\_id}. \\
+se recolecta en & lote & recoleccion & 1:1 & Cada lote se recolecta como máximo una vez. FK \texttt{recoleccion.lote\_id} con restricción UNIQUE. \\
+realiza & reciclador & recoleccion & 1:N & Un reciclador realiza muchas recolecciones. FK \texttt{recoleccion.reciclador\_id}. \\
+transporta & vehiculo & recoleccion & 0..1:N & Una recolección puede tener o no un vehículo asignado; un vehículo realiza muchas recolecciones. FK opcional \texttt{recoleccion.vehiculo\_id}. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+% ====================================================================== 5
+\section{Normalización}
+
+El modelo cumple con la tercera forma normal (3FN):
+
+\begin{itemize}
+  \item \textbf{Primera forma normal (1FN).} Todos los atributos son atómicos y no hay grupos repetitivos. Los materiales de una entrega se registran como filas en \texttt{detalle\_entrega} en lugar de una lista en una columna, y los horarios de un punto se guardan en \texttt{horario\_punto} en lugar de una columna por día.
+  \item \textbf{Segunda forma normal (2FN).} En las entidades con llave compuesta, cada atributo depende de la llave completa: el peso en \texttt{detalle\_entrega} depende de la entrega y del material, y el precio en \texttt{reciclador\_material} depende del reciclador y del material. Los nombres del material o del reciclador no se repiten en esas tablas.
+  \item \textbf{Tercera forma normal (3FN).} No existen dependencias transitivas. El municipio no se guarda en el participante ni en el punto de acopio, ya que se obtiene a partir de la colonia; la categoría de un material se obtiene de \texttt{tipo\_material} y no se repite en las entregas.
+\end{itemize}
+
+Como redundancia controlada, \texttt{entrega} almacena los \texttt{puntos\_otorgados} y \texttt{participante} conserva su saldo en \texttt{puntos\_acumulados}. Se hizo así porque los puntos por kilogramo de un material pueden cambiar con el tiempo y cada entrega debe conservar el valor con el que se calculó; el software actualiza ambos valores dentro de una misma transacción.
+
+% ====================================================================== 6
+\section{Correspondencia con la estructura de la base de datos}
+
+El script \texttt{CircuLabQRO\_estructura.sql} crea la base de datos \texttt{circulab\_qro} en MySQL 8 con el motor InnoDB y el conjunto de caracteres utf8mb4. Cada entidad del MER corresponde a una tabla con el mismo nombre y los mismos atributos. Además de las llaves primarias y foráneas, el script define las siguientes restricciones:
+
+\begin{itemize}
+  \item \textbf{NOT NULL} en los atributos obligatorios y \textbf{DEFAULT} en valores iniciales, como los puntos acumulados o la fecha de registro.
+  \item \textbf{UNIQUE} para datos que no deben repetirse: correo del participante, clave CCT, RFC, placas del vehículo, clave INEGI del municipio, un horario por punto y día, y un lote por recolección.
+  \item \textbf{CHECK} para validar dominios: pesos y capacidades mayores que cero, puntos no negativos, día de la semana entre 1 y 7, hora de cierre posterior a la de apertura, código postal de cinco dígitos y coordenadas válidas.
+  \item \textbf{ENUM} para valores fijos, como el tipo de participante, el tipo de punto, el estado de un lote o el estado de una recolección.
+  \item \textbf{Acciones referenciales:} \texttt{ON DELETE CASCADE} en las tablas que dependen por completo de otra (subtipos, horarios, detalle de entrega), \texttt{ON DELETE RESTRICT} en los catálogos (por ejemplo, no se puede borrar un punto de acopio con entregas) y \texttt{ON DELETE SET NULL} en el vehículo de una recolección.
+\end{itemize}
+
+El script también crea tres índices de apoyo y tres vistas que el software utiliza para las estadísticas. El script se probó en modo estricto, el que MySQL 8 usa por defecto, y se ejecuta sin errores.
+
+\end{document}
