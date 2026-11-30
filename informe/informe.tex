@@ -93,9 +93,9 @@
 
 El presente informe documenta el desarrollo de CircuLab QRO, una propuesta de software orientada a mejorar la gestión del acopio y reciclaje de residuos en el estado de Querétaro. El proyecto se realizó para la materia Administración de bases de datos y responde a la solicitud de desarrollar un software funcional, sustentado en una base de datos propia, que atienda un problema real relacionado con los Objetivos de Desarrollo Sostenible (ODS) 9, 11 y 12.
 
-El punto de partida fue el análisis de datos abiertos del Instituto Nacional de Estadística y Geografía (INEGI) y de la Secretaría de Economía, los cuales muestran que la mayor parte de los residuos que generan las unidades económicas del país termina en rellenos sanitarios, a pesar de que existe una industria del reciclaje en operación. A partir de esta necesidad se diseñó una base de datos relacional de veinte tablas, normalizada hasta la tercera forma normal, y se construyó un prototipo de escritorio en Java que permite registrar entregas de material reciclable, administrar puntos de acopio y generar estadísticas.
+El punto de partida fue el análisis de datos abiertos del Instituto Nacional de Estadística y Geografía (INEGI) y de la Secretaría de Economía, los cuales muestran que la mayor parte de los residuos que generan las unidades económicas del país termina en rellenos sanitarios, a pesar de que existe una industria del reciclaje en operación. A partir de esta necesidad se diseñó una base de datos relacional de veinte tablas, normalizada hasta la tercera forma normal, y se construyó un prototipo de escritorio en Java que permite registrar entregas de material reciclable, administrar participantes y puntos de acopio, canjear puntos por recompensas y generar estadísticas.
 
-El documento se organiza de la siguiente manera: primero se presenta la identidad del proyecto y la justificación del software; después se describen las historias de usuario, el diseño de la base de datos mediante el Modelo Entidad-Relación (MER) y el Modelo Entidad-Relación Extendido (EER), los ejemplos de consultas SQL, las evidencias del CRUD funcional y las estadísticas generadas; finalmente, se evalúa la viabilidad del software y su impacto en la industria y en los ODS. El código fuente, los scripts de la base de datos y los diagramas se encuentran disponibles en el repositorio \url{https://github.com/christopherianmartinezolmedo/CircuLabQRO}.
+El documento se organiza de la siguiente manera: primero se presenta la identidad del proyecto y la justificación del software; después se describen las historias de usuario, el diseño de la base de datos mediante el Modelo Entidad-Relación (MER) y el Modelo Entidad-Relación Extendido (EER), los ejemplos de consultas SQL, las evidencias del CRUD funcional, las estadísticas generadas y el análisis de datos; finalmente, se evalúa la viabilidad del software y su impacto en la industria y en los ODS. El código fuente, los scripts de la base de datos y los diagramas se encuentran disponibles en el repositorio \url{https://github.com/christopherianmartinezolmedo/CircuLabQRO}.
 
 % ====================================================================== 2
 \section{Identidad del proyecto}
@@ -202,6 +202,8 @@ HU-05 & Coordinador municipal & Como coordinador, quiero dar de alta, modificar 
 HU-06 & Coordinador municipal & Como coordinador, quiero ver los kilogramos recuperados por material, municipio y mes, para tomar decisiones. & El panel de estadísticas se actualiza con la información vigente de la base de datos. \\
 HU-07 & Empresa recicladora & Como reciclador, quiero conocer los lotes cerrados pendientes de recolección, para programar mis rutas. & La consulta muestra los lotes cerrados sin recolección realizada, con punto, material y peso. \\
 HU-08 & Empresa recicladora & Como reciclador, quiero registrar el peso recibido en cada recolección, para conocer la merma. & Cada lote tiene como máximo una recolección y el peso recibido no puede ser negativo. \\
+HU-09 & Coordinador municipal & Como coordinador, quiero registrar ciudadanos, escuelas y empresas con sus datos propios, para integrarlos a la plataforma. & El formulario solicita los datos del subtipo elegido; el correo, la clave CCT y el RFC no pueden repetirse. \\
+HU-10 & Ciudadano & Como ciudadano, quiero canjear mis puntos por una recompensa, para recibir un beneficio por reciclar. & El canje solo procede si el saldo alcanza y hay piezas en existencia; si se cancela, los puntos y la pieza se devuelven. \\
 \bottomrule
 \end{longtable}
 \endgroup
@@ -333,16 +335,24 @@ El prototipo es una aplicación de escritorio desarrollada en Java 17 con la bib
 
 \begin{itemize}
   \item \texttt{conexion}: obtiene la conexión a la base de datos.
-  \item \texttt{modelo}: clases que representan los datos (entrega, detalle de entrega, punto de acopio).
+  \item \texttt{modelo}: clases que representan los datos (participante, entrega, detalle de entrega, punto de acopio).
   \item \texttt{dao}: objetos de acceso a datos con las sentencias SQL parametrizadas (\texttt{PreparedStatement}), lo que evita la inyección de SQL.
   \item \texttt{vista}: ventanas y paneles de la interfaz con la identidad visual del proyecto.
 \end{itemize}
 
-La aplicación cuenta con tres pestañas: Entregas, Puntos de acopio y Estadísticas. El CRUD de entregas es el más completo, ya que cada operación modifica varias tablas dentro de una transacción: al registrar una entrega se insertan la entrega y su detalle, se calculan los puntos según el material y se actualiza el saldo del participante; si cualquiera de los pasos falla, se ejecuta un \texttt{ROLLBACK} y la base de datos queda sin cambios.
+La aplicación cuenta con cinco pestañas, cada una asociada a un proceso del software:
+
+\begin{itemize}
+  \item \textbf{Entregas} (CRUD completo): al registrar una entrega se insertan la entrega y su detalle, se calculan los puntos según el material y se actualiza el saldo del participante, todo dentro de una transacción; si cualquiera de los pasos falla, se ejecuta un \texttt{ROLLBACK} y la base de datos queda sin cambios. Al actualizar o eliminar una entrega, los puntos se recalculan de la misma forma.
+  \item \textbf{Participantes} (CRUD completo): implementa la especialización del EER. El formulario cambia según el subtipo elegido y cada operación escribe en la tabla \texttt{participante} y en la del subtipo (\texttt{ciudadano}, \texttt{escuela} o \texttt{empresa}) dentro de una misma transacción.
+  \item \textbf{Puntos de acopio} (CRUD completo) sobre una sola tabla, con validación de capacidad y coordenadas.
+  \item \textbf{Canjes}: registra y cancela canjes de recompensas. El sistema bloquea los registros involucrados, valida que el saldo del participante y el stock de la recompensa sean suficientes, y actualiza ambos valores en la misma transacción.
+  \item \textbf{Estadísticas}: indicadores, gráficas y tablas calculadas con las vistas de la base de datos.
+\end{itemize}
 
 \subsection{Evidencias del CRUD}
 
-Las Figuras~\ref{fig:create} a~\ref{fig:integridad} muestran la aplicación conectada a la base de datos durante cada una de las operaciones.
+Las Figuras~\ref{fig:create} a~\ref{fig:canje2} muestran la aplicación conectada a la base de datos durante cada una de las operaciones.
 
 \begin{figure}[H]
 \centering
@@ -405,6 +415,41 @@ Las Figuras~\ref{fig:create} a~\ref{fig:integridad} muestran la aplicación cone
 \includegraphics[width=\textwidth]{14_puntos_integridad.png}
 \caption{Integridad referencial: la base de datos impide eliminar un punto de acopio con entregas registradas}
 \label{fig:integridad}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{17_participantes_create.png}
+\caption{CRUD de participantes: alta de una empresa; el formulario muestra los campos de su subtipo}
+\label{fig:part1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{21_participantes_update_resultado.png}
+\caption{CRUD de participantes: la empresa después de actualizar su teléfono y número de empleados}
+\label{fig:part2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{23_participantes_integridad.png}
+\caption{CRUD de participantes: no se permite eliminar a un participante con historial de entregas}
+\label{fig:part3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{25_canjes_registrado.png}
+\caption{Canjes: registro de un canje y saldo restante del participante}
+\label{fig:canje1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{27_canjes_saldo_insuficiente.png}
+\caption{Canjes: el sistema rechaza un canje cuando el saldo es insuficiente}
+\label{fig:canje2}
 \end{figure}
 
 % ====================================================================== 7
@@ -564,6 +609,48 @@ La pestaña de estadísticas (Figura~\ref{fig:estadisticas}) se alimenta de las 
 
 Con los datos de ejemplo, el sistema registra 6,182.2 kg de material recuperado en 323 entregas y 134 recolecciones realizadas. El papel y el cartón representan la categoría con mayor volumen, seguidos por los metales. El municipio de Querétaro concentra la mayoría de las entregas, lo que indica que los municipios con menos participación, como San Juan del Río y Tequisquiapan, son candidatos para nuevas campañas o puntos móviles. Asimismo, aunque los ciudadanos son mayoría, las empresas aportan en promedio ocho veces más kilogramos por participante, por lo que vincular a más empresas tendría un efecto mayor en el volumen recuperado.
 
+% ====================================================================== 8b
+\section{Análisis de datos}
+
+Además del panel de estadísticas, se elaboró un análisis de datos en un cuaderno de Jupyter (\texttt{analisis/analisis\_circulab.ipynb}) que se conecta a la base de datos con Python y las bibliotecas pandas y Matplotlib. El análisis tiene dos partes: la primera utiliza datos oficiales para dimensionar el problema y la segunda analiza la operación registrada en la base de datos. Cabe recordar que esta segunda parte se basa en los datos de ejemplo, por lo que ilustra el tipo de conclusiones que la plataforma permite obtener.
+
+\subsection{Dimensión del problema}
+
+La Figura~\ref{fig:destino} presenta el destino principal de los residuos de las unidades económicas de acuerdo con los Censos Económicos 2024. Solo el 1.0~\% de las unidades recicló sus residuos dentro de su propio proceso, mientras que tres de cada cuatro los enviaron al relleno sanitario (INEGI, 2026). A su vez, los 30 recicladores identificados en el DENUE se concentran en ocho de los dieciocho municipios del estado, principalmente en Querétaro, El Marqués y San Juan del Río.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../analisis/graficas/01_destino_residuos.png}
+\caption{Destino principal de los residuos de las unidades económicas, 2023. Elaboración propia con datos de INEGI (2026)}
+\label{fig:destino}
+\end{figure}
+
+\subsection{Comportamiento del acopio}
+
+La Figura~\ref{fig:mensual} muestra los kilogramos recuperados por mes. El promedio mensual es de 562 kg, con máximos en febrero y junio. Este tipo de gráfica permite a un municipio identificar los meses de menor participación y programar campañas en ellos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../analisis/graficas/04_kg_mensual.png}
+\caption{Kilogramos recuperados por mes en los datos de ejemplo}
+\label{fig:mensual}
+\end{figure}
+
+\subsection{Concentración de la aportación}
+
+Al ordenar a los participantes de mayor a menor aportación, se observa que el 20~\% de ellos aporta el 58.0~\% de los kilogramos (Figura~\ref{fig:pareto}). Este resultado coincide con lo observado en la Tabla~\ref{tab:q2}: las empresas y escuelas aportan varias veces más material por participante que los ciudadanos. Por lo tanto, una estrategia eficaz consiste en vincular a más instituciones sin dejar de incentivar a los ciudadanos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../analisis/graficas/07_pareto.png}
+\caption{Porcentaje acumulado de kilogramos aportados por los participantes}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Logística}
+
+El análisis de las recolecciones realizadas muestra una merma promedio de 2.55~\% entre el peso registrado en cada lote y el peso recibido por el reciclador. Llevar este registro permite detectar diferencias anómalas en el pesaje y dar transparencia a la relación con los recicladores.
+
 % ====================================================================== 9
 \section{Evaluación de la viabilidad}
 
@@ -591,9 +678,9 @@ En relación con los ODS, el impacto puede medirse directamente con la base de d
 
 El desarrollo de CircuLab QRO permitió aplicar los contenidos de la materia a un problema real y medible. El análisis de datos abiertos del INEGI y de la Secretaría de Economía mostró que la mayor parte de los residuos de las unidades económicas termina en rellenos sanitarios, aunque existe una industria del reciclaje en el estado, y esta brecha justificó la creación del software.
 
-La base de datos resultante cuenta con veinte tablas normalizadas hasta la tercera forma normal, una especialización total y disjunta documentada en el modelo extendido, restricciones de integridad y vistas para estadísticas. El MER y el EER coinciden con el script de creación, ya que los diagramas se generaron directamente a partir de la estructura implementada. El prototipo en Java demuestra que la base de datos soporta las operaciones del negocio: el CRUD de entregas mantiene la consistencia de los puntos de los participantes mediante transacciones, y la base de datos rechaza operaciones que violarían la integridad referencial.
+La base de datos resultante cuenta con veinte tablas normalizadas hasta la tercera forma normal, una especialización total y disjunta documentada en el modelo extendido, restricciones de integridad y vistas para estadísticas. El MER y el EER coinciden con el script de creación, ya que los diagramas se generaron directamente a partir de la estructura implementada. El prototipo en Java demuestra que la base de datos soporta las operaciones del negocio: los CRUD de entregas, participantes y puntos de acopio, así como el módulo de canjes, mantienen la consistencia de los datos mediante transacciones, y la base de datos rechaza operaciones que violarían la integridad referencial. El análisis de datos complementa al software, ya que convierte los registros en información útil para orientar campañas, ubicar nuevos puntos de acopio y vincular a más instituciones.
 
-Como trabajo futuro, se propone migrar el prototipo a una aplicación web con acceso por roles, incorporar los módulos de recolección y canje en la interfaz, y conectar el sistema con fuentes de datos actualizadas automáticamente, como el DENUE, para mantener vigente el catálogo de recicladores.
+Como trabajo futuro, se propone migrar el prototipo a una aplicación web con acceso por roles, incorporar el módulo de recolecciones en la interfaz, y conectar el sistema con fuentes de datos actualizadas automáticamente, como el DENUE, para mantener vigente el catálogo de recicladores.
 
 % ====================================================================== Referencias
 \clearpage
