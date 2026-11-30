@@ -59,7 +59,7 @@ public class MainFrame extends JFrame {
         });
         add(pestanas, BorderLayout.CENTER);
 
-        JLabel pie = new JLabel("  Universidad Politécnica de Querétaro · Administración de bases de datos · Versión DEMO");
+        JLabel pie = new JLabel("  Universidad Politécnica de Querétaro · Administración de bases de datos · Versión 1.0");
         pie.setForeground(Estilo.GRIS);
         pie.setBorder(new EmptyBorder(4, 8, 4, 8));
         add(pie, BorderLayout.SOUTH);
