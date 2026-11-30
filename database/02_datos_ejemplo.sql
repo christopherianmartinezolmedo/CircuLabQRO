@@ -3,6 +3,7 @@
 --  Generado por scripts/generar_datos.py (semilla 2026).
 --  Recicladores: DENUE (INEGI). Demás registros: datos sintéticos de prueba.
 -- =====================================================================
+SET NAMES utf8mb4;
 USE circulab_qro;
 SET FOREIGN_KEY_CHECKS = 1;
 

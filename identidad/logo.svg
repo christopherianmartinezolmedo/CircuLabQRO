@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" width="1000" height="220">
+  <g transform="translate(10,10)">
+  <path d="M 158 62 A 72 72 0 1 0 158 138" fill="none" stroke="#1E8C5A" stroke-width="22" stroke-linecap="butt"/>
+  <path d="M 178.5 48.0 L 136.2 74.3 L 176.3 90.4 Z" fill="#1E8C5A"/>
+  <path d="M 64 130 C 60 88 92 60 138 62 C 140 106 112 134 64 130 Z" fill="#7BC043"/>
+  <path d="M 70 125 C 90 106 106 92 128 72" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="158" cy="138" r="13" fill="#F2A541"/>
+  </g>
+  <text x="232" y="122" font-family="Montserrat, Poppins, Arial, sans-serif" font-size="84" font-weight="800" fill="#0F4C5C">Circu<tspan fill="#1E8C5A">Lab</tspan><tspan fill="#F2A541" dx="18">QRO</tspan></text>
+  <text x="236" y="174" font-family="Montserrat, Poppins, Arial, sans-serif" font-size="31" font-weight="500" fill="#0F4C5C">Cada kilo cuenta, cada colonia suma.</text>
+</svg>

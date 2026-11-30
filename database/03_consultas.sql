@@ -1,6 +1,7 @@
 -- =====================================================================
 --  CircuLab QRO - Script 03: consultas SQL de ejemplo
 -- =====================================================================
+SET NAMES utf8mb4;
 USE circulab_qro;
 
 -- 1. Kilogramos recuperados por categoría de material (agregación + JOIN)

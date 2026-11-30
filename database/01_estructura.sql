@@ -4,6 +4,8 @@
 --  Materia: Administración de bases de datos - UPQ, IDIA 222
 -- =====================================================================
 
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS circulab_qro;
 CREATE DATABASE circulab_qro
     CHARACTER SET utf8mb4
