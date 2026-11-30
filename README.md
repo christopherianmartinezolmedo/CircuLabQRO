@@ -10,7 +10,11 @@
 Proyecto de la materia **Administración de bases de datos** · Universidad Politécnica de Querétaro · Grupo IDIA 222
 Asesora: Andrea García Casas · Integrantes: Martínez Olmedo Christopher Ian, Moreno Gonzalez Uriel
 
-> **Versión DEMO.** Software funcional con base de datos propia, alineado a los ODS 9, 11 y 12.
+> Software funcional con base de datos propia, alineado a los ODS 9, 11 y 12.
+>
+> 📘 **Empieza aquí:** abre [`GUIA_CircuLabQRO.html`](GUIA_CircuLabQRO.html) (o [`docs/GUIA_PASO_A_PASO.md`](docs/GUIA_PASO_A_PASO.md)): dónde está cada cosa, cómo abrirla y el guion para presentar.
+>
+> 🎤 **Presentación:** <https://claude.ai/artifact/C3DN1skN4xgTYv6hJmHA3s> · respaldo en `presentacion/CircuLabQRO_Presentacion.pdf`
 
 ## ¿Qué problema resuelve?
 
@@ -20,7 +24,10 @@ Según los Censos Económicos 2024 del INEGI, el **75.2 %** de las unidades econ
 
 ```
 CircuLabQRO/
+├── GUIA_CircuLabQRO.html        # Guía paso a paso (abrir en el navegador)
 ├── PADB/                        # Entrega del MER (PDF) y estructura (.sql)
+├── analisis/                    # Análisis de datos: notebook, HTML, gráficas y CSV
+├── presentacion/                # Presentación final en PDF (respaldo)
 ├── database/
 │   ├── 01_estructura.sql        # Crea la base circulab_qro: 20 tablas, 3 vistas, índices y restricciones
 │   ├── 02_datos_ejemplo.sql     # Datos de ejemplo (recicladores reales del DENUE + datos sintéticos)
@@ -76,10 +83,16 @@ Para probar la conexión ejecuta la clase `mx.circulab.conexion.PruebaConexion`.
 | Pestaña | Qué hace |
 |---|---|
 | **Entregas** | CRUD completo. Cada entrega lleva uno o varios materiales con su peso. Al guardar, actualizar o eliminar se recalculan los puntos del participante **dentro de una transacción** (si algo falla, `ROLLBACK`). Valida que el punto de acopio acepte el material. |
+| **Participantes** | CRUD de la especialización del EER: el formulario cambia según el subtipo (ciudadano, escuela, empresa) y cada operación escribe en el supertipo y el subtipo en una transacción. |
 | **Puntos de acopio** | CRUD de puntos fijos y móviles. La base de datos impide borrar un punto con entregas (integridad referencial); en ese caso se marca como inactivo. |
+| **Canjes** | Canje de recompensas: valida saldo y stock con bloqueo de filas (`FOR UPDATE`); cancelar un canje devuelve puntos y pieza. |
 | **Estadísticas** | Indicadores generales, kg por categoría de material, kg por mes, acopio por municipio y top 10 de participantes. |
 
 <p align="center"><img src="docs/capturas/02_create_formulario.png" width="49%"> <img src="docs/capturas/15_estadisticas.png" width="49%"></p>
+
+## Análisis de datos
+
+`analisis/analisis_circulab.html` (se abre en el navegador) o `analisis/analisis_circulab.ipynb` (Jupyter). Parte 1: el problema con datos oficiales (INEGI, DENUE). Parte 2: análisis de la operación (materiales, tendencia, municipios, Pareto, merma, canjes).
 
 ## Base de datos
 

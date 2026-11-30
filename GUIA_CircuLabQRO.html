@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Gu��a paso a paso de CircuLab QRO</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body{font-family:'Segoe UI',Arial,sans-serif;max-width:1000px;margin:0 auto;padding:32px 28px 80px;color:#2B3A3F;background:#F5F1E8;line-height:1.55;font-size:16px}
+h1{color:#0F4C5C;border-bottom:4px solid #1E8C5A;padding-bottom:10px}
+h2{color:#0F4C5C;margin-top:44px;border-left:6px solid #1E8C5A;padding-left:12px}
+h3{color:#1E8C5A;margin-top:28px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:12px 0;font-size:15px}
+th{background:#0F4C5C;color:#F5F1E8;text-align:left;padding:8px 10px}
+td{border-bottom:1px solid #E3DDCF;padding:8px 10px;vertical-align:top}
+code{background:#E9E4D8;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#0B3440;color:#DDEBE8;padding:14px 16px;border-radius:10px;overflow-x:auto}
+pre code{background:none;color:inherit}
+blockquote{background:#FFF6E8;border-left:5px solid #F2A541;margin:14px 0;padding:8px 16px;border-radius:6px}
+a{color:#1E8C5A}
+img.logo{max-width:420px;display:block;margin-bottom:12px}
+</style>
+</head>
+<body>
+<img class="logo" src="identidad/logo.png" alt="CircuLab QRO">
+
+<h1 id="guía-paso-a-paso-de-circulab-qro">Guía paso a paso de CircuLab
+QRO</h1>
+<p>Esta guía explica <strong>dónde está cada cosa, cómo abrirla, qué se
+hizo y cómo se hizo</strong>, y trae el <strong>guion para
+presentar</strong>. Está escrita para que cualquiera de los dos
+integrantes pueda correr el proyecto y explicarlo.</p>
+<blockquote>
+<p>El proyecto completo está en tu escritorio, en
+<code>C:\Users\Chris\Desktop\CircuLabQRO</code>, y en GitHub: <a href="https://github.com/christopherianmartinezolmedo/CircuLabQRO">https://github.com/christopherianmartinezolmedo/CircuLabQRO</a></p>
+</blockquote>
+<hr />
+<h2 id="1-mapa-del-proyecto-qué-es-cada-cosa-y-cómo-abrirla">1. Mapa del
+proyecto: qué es cada cosa y cómo abrirla</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Qué quieres ver</th>
+<th>Dónde está</th>
+<th>Cómo abrirlo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Informe final</strong> (lo que se entrega)</td>
+<td><code>informe/informe.pdf</code></td>
+<td>Doble clic (cualquier visor de PDF).</td>
+</tr>
+<tr class="even">
+<td><strong>Presentación</strong></td>
+<td>En línea: <a href="https://claude.ai/artifact/C3DN1skN4xgTYv6hJmHA3s">https://claude.ai/artifact/C3DN1skN4xgTYv6hJmHA3s</a>
+· Respaldo sin internet:
+<code>presentacion/CircuLabQRO_Presentacion.pdf</code></td>
+<td>El enlace se abre en el navegador; tiene modo
+<strong>Present</strong> y notas del orador. Desde ahí también puedes
+exportarla a PowerPoint o PDF.</td>
+</tr>
+<tr class="odd">
+<td><strong>MER en PDF</strong> (entrega PADB)</td>
+<td><code>PADB/MER_CircuLabQRO.pdf</code></td>
+<td>Doble clic. El diagrama es vectorial: haz zoom.</td>
+</tr>
+<tr class="even">
+<td><strong>Script de la base de datos</strong></td>
+<td><code>database/01_estructura.sql</code> (estructura) y
+<code>database/02_datos_ejemplo.sql</code> (datos)</td>
+<td>MySQL Workbench → <em>File &gt; Open SQL Script</em> (ver sección
+3).</td>
+</tr>
+<tr class="odd">
+<td><strong>Consultas SQL de ejemplo</strong></td>
+<td><code>database/03_consultas.sql</code></td>
+<td>MySQL Workbench.</td>
+</tr>
+<tr class="even">
+<td><strong>Programa con el CRUD</strong></td>
+<td><code>src/main/java/mx/circulab/…</code> (proyecto Maven)</td>
+<td>IntelliJ IDEA (ver sección 4).</td>
+</tr>
+<tr class="odd">
+<td><strong>Análisis de datos (para ver)</strong></td>
+<td><code>analisis/analisis_circulab.html</code></td>
+<td>Doble clic: se abre en el navegador con todas las gráficas. No
+requiere instalar nada.</td>
+</tr>
+<tr class="even">
+<td><strong>Análisis de datos (para ejecutar)</strong></td>
+<td><code>analisis/analisis_circulab.ipynb</code></td>
+<td>Jupyter Notebook (Anaconda) o VS Code (ver sección 6).</td>
+</tr>
+<tr class="odd">
+<td>Gráficas del análisis</td>
+<td><code>analisis/graficas/*.png</code></td>
+<td>Cualquier visor de imágenes.</td>
+</tr>
+<tr class="even">
+<td>Diagramas MER / EER sueltos</td>
+<td><code>docs/MER_completo.pdf</code>, <code>docs/EER.pdf</code>,
+<code>docs/MER_1..4_*.pdf</code></td>
+<td>Visor de PDF.</td>
+</tr>
+<tr class="odd">
+<td>Capturas del CRUD funcionando</td>
+<td><code>docs/capturas/</code> (28 imágenes)</td>
+<td>Visor de imágenes.</td>
+</tr>
+<tr class="even">
+<td>Logo, isotipo y paleta</td>
+<td><code>identidad/</code></td>
+<td><code>logo.png</code>; la paleta está en
+<code>paleta.md</code>.</td>
+</tr>
+<tr class="odd">
+<td>Datos reales del DENUE</td>
+<td><code>datos/denue_recicladores_qro.csv</code></td>
+<td>Excel.</td>
+</tr>
+<tr class="even">
+<td>Esta guía</td>
+<td><code>GUIA_CircuLabQRO.html</code> (raíz del proyecto)</td>
+<td>Doble clic, se abre en el navegador.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dónde-está-cada-requisito-del-pdf-del-proyecto">¿Dónde está cada
+requisito del PDF del proyecto?</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Requisito</th>
+<th>Dónde se cumple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Problema real y ODS 9, 11, 12</td>
+<td>Informe §3 · Análisis de datos, parte 1 · Diapositivas 2–4</td>
+</tr>
+<tr class="even">
+<td>Datasets analizados</td>
+<td>INEGI (Censos Económicos 2024), Data México, DENUE
+(<code>datos/</code>) · Informe §3 y §9</td>
+</tr>
+<tr class="odd">
+<td>Objetivo alineado a la industria y a los ODS</td>
+<td>Informe §3.2–3.4</td>
+</tr>
+<tr class="even">
+<td>Base de datos con ≥15 tablas y normalización</td>
+<td>20 tablas en <code>database/01_estructura.sql</code> · Informe
+§5</td>
+</tr>
+<tr class="odd">
+<td>MER y EER</td>
+<td>Informe §5.3–5.4 · <code>PADB/MER_CircuLabQRO.pdf</code> ·
+<code>docs/EER.pdf</code></td>
+</tr>
+<tr class="even">
+<td>Prototipo con al menos un CRUD</td>
+<td>3 CRUD completos + módulo de canjes · <code>src/</code> · Informe
+§6</td>
+</tr>
+<tr class="odd">
+<td>Identidad: nombre, logo, slogan, colores</td>
+<td><code>identidad/</code> · Informe §2 · Diapositiva 5</td>
+</tr>
+<tr class="even">
+<td>Estadísticas (opcional)</td>
+<td>Pestaña Estadísticas · Informe §8 · Análisis de datos</td>
+</tr>
+<tr class="odd">
+<td>Viabilidad técnica, económica y social</td>
+<td>Informe §10 · Diapositiva 18</td>
+</tr>
+<tr class="even">
+<td>Historias de usuario</td>
+<td>Informe §4 (10 historias) · Diapositiva 6</td>
+</tr>
+<tr class="odd">
+<td>Ejemplos de consultas SQL</td>
+<td><code>database/03_consultas.sql</code> · Informe §7</td>
+</tr>
+<tr class="even">
+<td>Evidencias del CRUD</td>
+<td><code>docs/capturas/</code> · Informe §6.2</td>
+</tr>
+<tr class="odd">
+<td>Impacto en la industria y los ODS</td>
+<td>Informe §11 · Diapositiva 19</td>
+</tr>
+<tr class="even">
+<td>Script de creación y datos de ejemplo</td>
+<td><code>database/01_estructura.sql</code> y
+<code>database/02_datos_ejemplo.sql</code></td>
+</tr>
+<tr class="odd">
+<td>Presentación final</td>
+<td>Enlace de arriba + <code>presentacion/</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-lo-que-necesitas-instalado">2. Lo que necesitas instalado</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Programa</th>
+<th>Para qué</th>
+<th>¿Ya lo tienes?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MySQL Server 8</strong> y <strong>MySQL
+Workbench</strong></td>
+<td>La base de datos</td>
+<td>Sí, lo usaste con GameZone.</td>
+</tr>
+<tr class="even">
+<td><strong>IntelliJ IDEA</strong></td>
+<td>Correr el programa en Java</td>
+<td>Sí.</td>
+</tr>
+<tr class="odd">
+<td><strong>JDK 17 o superior</strong></td>
+<td>Compilar Java</td>
+<td>IntelliJ lo descarga si falta (<em>File &gt; Project Structure &gt;
+SDK &gt; Download JDK</em>).</td>
+</tr>
+<tr class="even">
+<td><strong>Anaconda</strong> (Jupyter)</td>
+<td>Ejecutar el análisis de datos</td>
+<td>Sí, tienes Anaconda. Solo hace falta para <em>ejecutar</em> el
+notebook; para <em>verlo</em> basta el <code>.html</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-paso-1-crear-la-base-de-datos-en-mysql-workbench">3. Paso 1:
+crear la base de datos en MySQL Workbench</h2>
+<ol type="1">
+<li>Abre <strong>MySQL Workbench</strong> y entra a tu conexión local
+(normalmente <em>Local instance MySQL80</em>) con tu contraseña.</li>
+<li>Menú <strong>File &gt; Open SQL Script…</strong> y elige
+<code>database/01_estructura.sql</code>.</li>
+<li>Presiona el <strong>rayo ⚡</strong> (<em>Execute</em>). Debe
+terminar sin errores en la pestaña <em>Output</em>.
+<ul>
+<li>Crea la base <code>circulab_qro</code> con 20 tablas, 3 vistas y 3
+índices.</li>
+<li>Ojo: empieza con <code>DROP DATABASE IF EXISTS circulab_qro</code>.
+Si ya existía, la borra y la crea de nuevo.</li>
+</ul></li>
+<li>Abre <code>database/02_datos_ejemplo.sql</code> y ejecútalo igual
+con el <strong>rayo ⚡</strong>. Carga los datos de ejemplo (30
+recicladores reales del DENUE, 45 participantes, 323 entregas…).</li>
+<li>En el panel izquierdo (<em>Schemas</em>), da clic derecho →
+<strong>Refresh All</strong>. Verás <code>circulab_qro</code> con sus
+tablas.</li>
+<li>(Opcional) Abre <code>database/03_consultas.sql</code> y ejecútalo
+para ver los resultados de las 10 consultas de ejemplo.</li>
+</ol>
+<p><strong>Para ver el EER dentro de Workbench:</strong> menú
+<strong>Database &gt; Reverse Engineer…</strong>, elige la conexión,
+selecciona <code>circulab_qro</code> y continúa con <em>Next</em>.
+Workbench dibuja el diagrama con todas las tablas y relaciones.</p>
+<blockquote>
+<p><strong>Para reiniciar la demo</strong> (dejar los datos como al
+inicio), vuelve a ejecutar <code>01_estructura.sql</code> y luego
+<code>02_datos_ejemplo.sql</code>.</p>
+</blockquote>
+<hr />
+<h2 id="4-paso-2-abrir-y-ejecutar-el-programa-en-intellij">4. Paso 2:
+abrir y ejecutar el programa en IntelliJ</h2>
+<ol type="1">
+<li>Abre <strong>IntelliJ IDEA</strong> → <strong>File &gt;
+Open…</strong> → selecciona la carpeta <code>CircuLabQRO</code> (la que
+tiene <code>pom.xml</code>) → <strong>Open</strong>.</li>
+<li>Si pregunta, elige <strong>Trust Project</strong> y <strong>Load as
+Maven project</strong>. Espera a que termine de descargar las
+dependencias (barra de progreso abajo a la derecha). Descarga solo el
+conector <code>mysql-connector-j 9.2.0</code>.</li>
+<li>Pon tu contraseña de MySQL: abre
+<code>src/main/java/mx/circulab/conexion/Conexion.java</code> y cambia
+la última línea de datos:
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">static</span> <span class="dt">final</span> <span class="bu">String</span> PASSWORD <span class="op">=</span> <span class="bu">System</span><span class="op">.</span><span class="fu">getProperty</span><span class="op">(</span><span class="st">&quot;circulab.password&quot;</span><span class="op">,</span> <span class="st">&quot;TU_CONTRASEÑA&quot;</span><span class="op">);</span></span></code></pre></div>
+(Cambia <code>&quot;&quot;</code> por tu contraseña. Si tu usuario no es
+<code>root</code>, cámbialo en <code>USUARIO</code>.)
+<blockquote>
+<p>No subas tu contraseña a GitHub. Otra opción, sin tocar el código:
+<em>Run &gt; Edit Configurations &gt; VM options</em> →
+<code>-Dcirculab.password=TU_CONTRASEÑA</code>.</p>
+</blockquote></li>
+<li><strong>Prueba la conexión:</strong> abre
+<code>conexion/PruebaConexion.java</code> y presiona el <strong>▶
+verde</strong> junto a <code>main</code>. Debe imprimir
+<code>Conexión exitosa a: circulab_qro (MySQL 8…)</code>.</li>
+<li><strong>Ejecuta la aplicación:</strong> abre
+<code>src/main/java/mx/circulab/Main.java</code> y presiona el <strong>▶
+verde</strong>. Se abre la ventana de CircuLab QRO.</li>
+</ol>
+<h3 id="si-algo-falla">Si algo falla</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mensaje</th>
+<th>Causa y solución</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Access denied for user &#39;root&#39;@&#39;localhost&#39;</code></td>
+<td>La contraseña en <code>Conexion.java</code> no es la de tu
+MySQL.</td>
+</tr>
+<tr class="even">
+<td><code>Communications link failure</code></td>
+<td>MySQL no está encendido. Windows: busca <strong>Servicios</strong> →
+<strong>MySQL80</strong> → <em>Iniciar</em>.</td>
+</tr>
+<tr class="odd">
+<td><code>Unknown database &#39;circulab_qro&#39;</code></td>
+<td>Falta ejecutar <code>01_estructura.sql</code> (Paso 1).</td>
+</tr>
+<tr class="even">
+<td><code>Public Key Retrieval is not allowed</code></td>
+<td>Ya está resuelto en la URL
+(<code>allowPublicKeyRetrieval=true</code>); revisa que no la hayas
+cambiado.</td>
+</tr>
+<tr class="odd">
+<td>Las clases salen en rojo / no encuentra <code>java.sql</code></td>
+<td><em>File &gt; Project Structure &gt; Project &gt; SDK</em>: elige
+JDK 17 o superior. Luego clic derecho en <code>pom.xml</code> →
+<em>Maven &gt; Reload project</em>.</td>
+</tr>
+<tr class="even">
+<td>Acentos raros en los datos</td>
+<td>Ejecutaste los scripts con otra codificación. Vuelve a correrlos
+desde Workbench (ya traen <code>SET NAMES utf8mb4</code>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-paso-3-probar-el-crud-qué-hacer-en-cada-pestaña">5. Paso 3:
+probar el CRUD (qué hacer en cada pestaña)</h2>
+<p>La ventana tiene cinco pestañas. Así se prueba cada una:</p>
+<h3 id="entregas-crud-completo">Entregas (CRUD completo)</h3>
+<ul>
+<li><strong>Crear:</strong> elige participante, punto de acopio y fecha;
+en <em>Materiales entregados</em> elige un material, escribe el peso y
+presiona <strong>+ Agregar</strong> (repite para varios materiales).
+Presiona <strong>Guardar</strong>: aparece cuántos puntos ganó el
+participante.</li>
+<li><strong>Leer:</strong> escribe un nombre en <em>Buscar por
+participante o punto</em> → <strong>Buscar</strong>.</li>
+<li><strong>Actualizar:</strong> da clic en una fila de la tabla (se
+llena el formulario), cambia o agrega materiales →
+<strong>Actualizar</strong>. Los puntos se recalculan.</li>
+<li><strong>Eliminar:</strong> selecciona una fila →
+<strong>Eliminar</strong> → <em>Sí</em>. Se descuentan los puntos.</li>
+<li>Prueba la validación: elige un material que el punto no acepte (por
+ejemplo, <em>Fierro y chatarra</em> en el <em>Punto Limpio
+Carretas</em>) y el sistema lo rechaza.</li>
+</ul>
+<h3 id="participantes-crud-completo-especialización-del-eer">Participantes
+(CRUD completo, especialización del EER)</h3>
+<ul>
+<li>Cambia el <strong>Tipo de participante</strong> (Ciudadano / Escuela
+/ Empresa): el panel derecho cambia y pide los datos de ese
+subtipo.</li>
+<li><strong>Guardar</strong> crea el registro en
+<code>participante</code> y en <code>ciudadano</code>,
+<code>escuela</code> o <code>empresa</code>, en una sola
+transacción.</li>
+<li><strong>Eliminar</strong> a alguien con entregas está bloqueado por
+la llave foránea: el programa te sugiere desmarcar <em>Activo</em>.</li>
+<li>Prueba con un RFC o una clave CCT repetidos: la base los rechaza por
+<code>UNIQUE</code>.</li>
+</ul>
+<h3 id="puntos-de-acopio-crud-completo">Puntos de acopio (CRUD
+completo)</h3>
+<ul>
+<li>Alta, edición y baja de puntos fijos y móviles. No deja borrar un
+punto con entregas (integridad referencial).</li>
+</ul>
+<h3 id="canjes">Canjes</h3>
+<ul>
+<li>Elige un participante (se ve su saldo) y una recompensa (se ve su
+costo y stock) → <strong>Registrar canje</strong>.</li>
+<li>Si el saldo no alcanza, lo rechaza. <strong>Cancelar canje
+seleccionado</strong> devuelve los puntos y la pieza al stock.</li>
+</ul>
+<h3 id="estadísticas">Estadísticas</h3>
+<ul>
+<li>Indicadores, kilogramos por categoría y por mes, acopio por
+municipio y top 10. Se actualizan al registrar entregas o al presionar
+<strong>Actualizar estadísticas</strong>.</li>
+</ul>
+<p>Puedes revisar en Workbench lo que hizo el programa, por ejemplo:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> v_participante_nombre <span class="kw">ORDER</span> <span class="kw">BY</span> participante_id <span class="kw">DESC</span>;</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> entrega <span class="kw">ORDER</span> <span class="kw">BY</span> entrega_id <span class="kw">DESC</span> <span class="kw">LIMIT</span> <span class="dv">5</span>;</span></code></pre></div>
+<hr />
+<h2 id="6-paso-4-el-análisis-de-datos">6. Paso 4: el análisis de
+datos</h2>
+<p><strong>Solo verlo:</strong> abre
+<code>analisis/analisis_circulab.html</code> con doble clic. Ya trae
+todas las gráficas y resultados.</p>
+<p><strong>Ejecutarlo tú mismo (Jupyter):</strong></p>
+<ol type="1">
+<li>Abre <strong>Anaconda Navigator</strong> → <strong>Jupyter
+Notebook</strong> (o, desde <em>Anaconda Prompt</em>, escribe
+<code>jupyter notebook</code>).</li>
+<li>En la pestaña del navegador, entra a la carpeta
+<code>CircuLabQRO/analisis</code> y abre
+<code>analisis_circulab.ipynb</code>.</li>
+<li>La primera vez instala los conectores. En <em>Anaconda Prompt</em>:
+<pre><code>pip install sqlalchemy pymysql</code></pre></li>
+<li>En la segunda celda, cambia <code>PASSWORD = &quot;&quot;</code> por tu
+contraseña de MySQL.</li>
+<li>Menú <strong>Run &gt; Run All Cells</strong> (o <em>Cell &gt; Run
+All</em>).
+<ul>
+<li>Si hay conexión a MySQL, usa la base en vivo (dice
+<code>Datos cargados desde: MySQL</code>).</li>
+<li>Si no, usa los CSV de <code>analisis/datos/</code> (una copia de la
+base), así que <strong>siempre funciona</strong>.</li>
+</ul></li>
+</ol>
+<p>Qué contiene: la parte 1 dimensiona el problema con datos oficiales
+(INEGI y DENUE); la parte 2 analiza la operación (materiales, tendencia
+mensual, municipios, tipo de participante, Pareto, merma y canjes) y
+cierra con recomendaciones.</p>
+<hr />
+<h2 id="7-qué-se-hizo-y-cómo-paso-a-paso">7. Qué se hizo y cómo (paso a
+paso)</h2>
+<h3 id="71-definición-del-proyecto">7.1 Definición del proyecto</h3>
+<ol type="1">
+<li>Se leyeron los lineamientos (<code>Proyecto_ABD.pdf</code>) y se
+compararon dos propuestas (CircuLab QRO y Raíz Viva). Se eligió
+<strong>CircuLab QRO</strong> por cubrir tres ODS (9, 11 y 12), por su
+vínculo directo con la industria del reciclaje y porque sus datos son
+tabulares.</li>
+<li><strong>Análisis de datos para justificar el problema:</strong>
+<ul>
+<li>INEGI, Censos Económicos 2024: el 75.2 % de las unidades económicas
+manda sus residuos al relleno sanitario y solo el 19.6 % los entrega a
+empresas especializadas.</li>
+<li>Data México: 1,766 unidades económicas en el subsector 562 (manejo
+de residuos).</li>
+<li>DENUE: con la búsqueda «reciclaje Querétaro» se encontraron 30
+recicladores en el estado
+(<code>datos/denue_recicladores_qro.csv</code>).</li>
+</ul></li>
+</ol>
+<h3 id="72-diseño-de-la-base-de-datos">7.2 Diseño de la base de
+datos</h3>
+<ul>
+<li><strong>Entidades:</strong> se partió de los procesos del software
+(registrar participantes, administrar puntos, registrar entregas,
+logística, canjes y estadísticas). De ahí salieron <strong>20
+tablas</strong>, agrupadas en ubicación, participantes, puntos y
+materiales, operación e incentivos, y logística.</li>
+<li><strong>Normalización:</strong>
+<ul>
+<li><strong>1FN:</strong> una entrega con varios materiales se guarda
+como una fila por material en <code>detalle_entrega</code>, no como una
+lista.</li>
+<li><strong>2FN:</strong> en <code>detalle_entrega</code> el peso
+depende de la entrega <em>y</em> del material.</li>
+<li><strong>3FN:</strong> el municipio no se repite en participantes ni
+puntos, porque se obtiene a través de la colonia.</li>
+</ul></li>
+<li><strong>Especialización (EER):</strong> <code>participante</code> →
+<code>ciudadano</code> | <code>escuela</code> | <code>empresa</code>. Es
+total y disjunta, con una tabla por subtipo que comparte la llave (PK y
+FK).</li>
+<li><strong>Restricciones:</strong> <code>UNIQUE</code> (correo, CCT,
+RFC, placas), <code>CHECK</code> (pesos &gt; 0, puntos ≥ 0, CP de 5
+dígitos, horarios válidos), <code>ENUM</code> y acciones referenciales
+(<code>CASCADE</code>, <code>RESTRICT</code>,
+<code>SET NULL</code>).</li>
+</ul>
+<h3 id="73-construcción-de-la-base">7.3 Construcción de la base</h3>
+<ul>
+<li><code>01_estructura.sql</code> crea todo;
+<code>02_datos_ejemplo.sql</code> lo genera
+<code>scripts/generar_datos.py</code> con semilla fija (siempre produce
+los mismos datos).</li>
+<li>Los scripts se probaron en el <strong>modo estricto de MySQL
+8</strong> (<code>ONLY_FULL_GROUP_BY</code>,
+<code>STRICT_TRANS_TABLES</code>).</li>
+</ul>
+<h3 id="74-diagramas">7.4 Diagramas</h3>
+<ul>
+<li><code>scripts/diagramas.py</code> genera el MER y el EER con
+Graphviz <strong>leyendo la estructura de la base ya creada</strong>;
+por eso los diagramas y el <code>.sql</code> siempre coinciden.</li>
+<li><code>scripts/tablas_mer.py</code> genera la tabla de entidades del
+PDF del MER y se detiene si alguna tabla no coincide.</li>
+</ul>
+<h3 id="75-el-programa-en-java">7.5 El programa en Java</h3>
+<ul>
+<li>Misma estructura que GameZone: <strong>Maven + Swing +
+JDBC</strong>, con los paquetes <code>conexion</code>,
+<code>modelo</code>, <code>dao</code> y <code>vista</code>.</li>
+<li>Todas las consultas usan <code>PreparedStatement</code>, lo que
+evita la inyección de SQL.</li>
+<li><strong>Transacciones</strong> (<code>setAutoCommit(false)</code>,
+<code>commit</code>, <code>rollback</code>) en las operaciones que tocan
+varias tablas:
+<ul>
+<li>Entrega: entrega + detalle + saldo de puntos del participante.</li>
+<li>Participante: supertipo + subtipo.</li>
+<li>Canje: canje + saldo + stock, con <code>SELECT … FOR UPDATE</code>
+para bloquear las filas.</li>
+</ul></li>
+<li>Se probó el CRUD completo de forma automática y se verificó con SQL
+que los saldos de puntos quedaran consistentes: <strong>0
+inconsistencias</strong>.</li>
+</ul>
+<h3 id="76-análisis-de-datos">7.6 Análisis de datos</h3>
+<ul>
+<li>Cuaderno de Jupyter con <strong>pandas</strong> y
+<strong>Matplotlib</strong>, conectado a MySQL con SQLAlchemy y PyMySQL,
+más una copia en CSV para que funcione sin base.</li>
+<li>Hallazgos con los datos de ejemplo: promedio de 562 kg al mes; el 20
+% de los participantes aporta el 58 % de los kilos; las empresas aportan
+en promedio 432 kg contra 50 kg de un ciudadano; la merma promedio es de
+2.55 %.</li>
+</ul>
+<h3 id="77-informe-y-presentación">7.7 Informe y presentación</h3>
+<ul>
+<li><strong>Informe</strong> en LaTeX (<code>informe/informe.tex</code>,
+se compila con XeLaTeX) con el formato pedido: portada con la misma
+distribución, índices, Times New Roman, 12/14 pt, interlineado 1.15,
+márgenes de 2 cm, página abajo a la derecha y referencias APA 7.</li>
+<li><strong>Presentación</strong> de 21 diapositivas con notas del
+orador en cada una.</li>
+</ul>
+<hr />
+<h2 id="8-guion-para-la-presentación">8. Guion para la presentación</h2>
+<p><strong>Duración sugerida:</strong> 12–15 minutos (unos 9 de
+diapositivas y 3 de demo). <strong>Reparto sugerido:</strong>
+Christopher, diapositivas 1–9 (problema, identidad, base de datos);
+Uriel, 10–21 (prototipo, demo, análisis, cierre). Ajústenlo como
+prefieran.</p>
+<p>Las notas de cada diapositiva también están dentro de la presentación
+(modo <em>Present</em> → notas del orador).</p>
+<p><strong>1. Plataforma de acopio y reciclaje para
+Querétaro</strong><br />
+Buenos días. Somos Christopher Martínez y Uriel Moreno y les presentamos
+CircuLab QRO, una plataforma de acopio y reciclaje para el estado de
+Querétaro. En los próximos minutos les mostraremos el problema que
+encontramos en los datos, la base de datos que diseñamos, el prototipo
+funcionando y el análisis de datos.</p>
+<p><strong>2. Casi todo termina en el relleno sanitario</strong><br />
+Analizamos datos oficiales. En los Censos Económicos 2024, el 75.2 % de
+las unidades económicas mandó sus residuos al relleno sanitario y solo
+el 19.6 % los entregó a empresas especializadas. Pero la industria del
+reciclaje sí existe: Data México registra 1,766 unidades en manejo de
+residuos y en el DENUE encontramos 30 recicladores en Querétaro. Es
+decir, hay quien genera residuos y hay quien los compra, pero no están
+conectados.</p>
+<p><strong>3. CircuLab QRO conecta a quien genera con quien
+recicla</strong><br />
+Nuestra respuesta es CircuLab QRO. Los participantes llevan su material
+a un punto de acopio; ahí se registra cuántos kilos entregó de cada
+material y gana puntos que canjea por recompensas. El material se agrupa
+en lotes que recogen los recicladores del DENUE. Y todo queda
+registrado, así que podemos medir cuánto se recupera.</p>
+<p><strong>4. objetivo</strong><br />
+El objetivo es registrar las entregas, dar seguimiento a los lotes y
+medir el material recuperado. Se alinea con tres ODS: el 12, porque
+promueve el reciclaje; el 11, porque da información a los municipios
+sobre sus residuos; y el 9, porque hace más eficiente a la industria del
+reciclaje.</p>
+<p><strong>5. Nombre, logo, slogan y colores</strong><br />
+Le dimos identidad como si fuera un proyecto real. El nombre combina
+economía circular, laboratorio y Querétaro. El slogan es «Cada kilo
+cuenta, cada colonia suma». La paleta usa el verde como color dominante,
+el azul petróleo para textos y el ámbar para resaltar; es la misma que
+usa la aplicación.</p>
+<p><strong>6. Cinco perfiles, diez historias</strong><br />
+Identificamos cinco perfiles: operador del punto de acopio, ciudadano,
+escuela o empresa, coordinador municipal y empresa recicladora. Aquí
+están las historias principales; cada una tiene un criterio de
+aceptación que después se convirtió en una regla de la base de datos o
+del programa, por ejemplo que el saldo de puntos nunca quede
+negativo.</p>
+<p><strong>7. circulab_qro en números</strong><br />
+La base de datos se llama circulab_qro y está en MySQL 8. Tiene 20
+tablas normalizadas hasta tercera forma normal, tres relaciones de
+muchos a muchos resueltas con tablas intermedias, una especialización y
+tres vistas. Usamos restricciones para que la base misma proteja los
+datos: por ejemplo, un CHECK impide pesos negativos y una llave foránea
+con RESTRICT impide borrar un punto que tiene entregas.</p>
+<p><strong>8. 20 entidades, sus llaves y sus relaciones</strong><br />
+Este es el MER completo con las 20 entidades. Cada una tiene todos sus
+atributos, la llave primaria subrayada y las foráneas marcadas. Las
+líneas dicen qué relación es y su cardinalidad: por ejemplo, un
+participante realiza muchas entregas, una entrega contiene muchos
+materiales y un material está en muchas entregas, por eso existe
+detalle_entrega con el peso. Un detalle importante: el diagrama lo
+generamos leyendo la base de datos ya creada, para garantizar que
+coincida con el script.</p>
+<p><strong>9. La especialización del participante</strong><br />
+En el EER mostramos el modelo lógico con tipos de datos y la parte
+extendida: la especialización. Participante es el supertipo con los
+datos comunes y se especializa en ciudadano, escuela y empresa, cada uno
+con sus atributos propios. Es total, porque todo participante tiene un
+tipo, y disjunta, porque solo puede ser uno. La implementamos con una
+tabla por subtipo que usa la misma llave como primaria y foránea.</p>
+<p><strong>10. Java 17 + Swing + JDBC + MySQL</strong><br />
+El prototipo está hecho en Java 17 con Swing y se conecta a MySQL por
+JDBC. Lo organizamos en cuatro paquetes: conexión, modelo, DAO y vista.
+Tiene cinco pestañas: tres CRUD completos, un módulo de canjes y las
+estadísticas. Todas las consultas usan PreparedStatement, que evita la
+inyección de SQL, y las operaciones que tocan varias tablas van en
+transacción.</p>
+<p><strong>11. crud-entregas</strong><br />
+Este es el CRUD principal. Una entrega puede llevar varios materiales
+con su peso. Al guardar, el programa valida que el punto acepte el
+material, calcula los puntos, inserta la entrega y su detalle y suma los
+puntos al participante, todo en una transacción. Al editar o borrar, los
+puntos se recalculan. Aquí se ve cuando le agregamos aluminio a una
+entrega.</p>
+<p><strong>12. crud-participantes</strong><br />
+Este CRUD es donde se ve el EER funcionando. Elegimos el tipo de
+participante y el formulario muestra solo los campos de ese subtipo. Al
+guardar se inserta primero en participante y después en empresa, escuela
+o ciudadano, en la misma transacción. Si cambian el tipo, se borra el
+registro del subtipo anterior, porque la especialización es
+disjunta.</p>
+<p><strong>13. canjes</strong><br />
+Los puntos sirven para algo: el módulo de canjes. Antes de canjear se
+bloquean las filas del participante y de la recompensa, se valida que
+alcance el saldo y que haya stock, y se actualizan ambos. Si el saldo no
+alcanza, como en la imagen de la derecha, se rechaza y no se guarda
+nada. Si se cancela un canje, se devuelven los puntos y la pieza.</p>
+<p><strong>14. integridad</strong><br />
+Algo que nos interesaba demostrar es que la base de datos misma protege
+los datos. Si intento borrar a un participante que ya tiene entregas, la
+llave foránea con RESTRICT lo impide, y el programa explica por qué y
+sugiere marcarlo como inactivo. Después de probar todo el CRUD revisamos
+con una consulta que los saldos de puntos cuadraran, y no hubo ninguna
+inconsistencia.</p>
+<p><strong>15. Kilogramos por tipo de participante</strong><br />
+Incluimos diez consultas de ejemplo. Esta usa el discriminador de la
+especialización para comparar a ciudadanos, escuelas y empresas: aunque
+hay más ciudadanos, cada empresa aporta en promedio 432 kilos contra 50
+de un ciudadano. Las otras consultas usan LEFT JOIN, subconsultas con
+NOT EXISTS, GROUP_CONCAT y vistas.</p>
+<p><strong>16. estadisticas</strong><br />
+La pestaña de estadísticas se alimenta de las vistas de la base. Muestra
+los indicadores generales, los kilos por categoría y por mes, el acopio
+por municipio y el top 10 de participantes. Se actualiza en cuanto
+registramos una entrega nueva.</p>
+<p><strong>17. Lo que dicen los datos de la plataforma</strong><br />
+Además del panel, hicimos un análisis en un cuaderno de Jupyter con
+pandas, conectado a la base. La primera parte usa los datos oficiales
+para dimensionar el problema; la segunda analiza la operación.
+Encontramos que el promedio es de 562 kilos al mes, que el 20 % de los
+participantes aporta el 58 % del material, lo que sugiere vincular más
+empresas y escuelas, y que la merma en las recolecciones es de 2.55 %.
+Aclaramos que esta parte se basa en datos de ejemplo.</p>
+<p><strong>18. Técnica, económica y social</strong><br />
+Evaluamos la viabilidad en tres dimensiones. Técnica: usamos
+herramientas maduras y el prototipo ya cubre los procesos centrales.
+Económica: no hay costo de licencias y la operación puede financiarse
+con convenios. Social: resuelve la duda de dónde y cómo reciclar y da
+incentivos. El riesgo principal es la baja participación al inicio, que
+se mitiga con puntos móviles y campañas.</p>
+<p><strong>19. Un intermediario de información entre quien genera y
+quien recicla</strong><br />
+El impacto se puede medir con la misma base de datos. Para el ODS 12,
+los kilos desviados del relleno sanitario; para el ODS 11, la
+información por municipio y colonia; para el ODS 9, la logística de
+lotes, recolecciones y precios. Para la industria, CircuLab funciona
+como intermediario de información: los recicladores reciben material
+clasificado y las empresas obtienen un registro de lo que reciclan.</p>
+<p><strong>20. Guion de la demo (3 minutos)</strong><br />
+Ahora les mostramos el prototipo funcionando. Seguimos este orden: alta
+de una empresa, una entrega con dos materiales, la actualización con
+aluminio, un canje y un canje rechazado, el intento de borrar un punto
+con entregas y, al final, las estadísticas ya actualizadas.</p>
+<p><strong>21. Los datos mostraron el problema; la base de datos permite
+medir la solución.</strong><br />
+Para cerrar: partimos de datos oficiales que muestran que casi todo
+termina en el relleno sanitario, diseñamos una base de datos de 20
+tablas cuyo MER y EER coinciden con el script, construimos un prototipo
+con tres CRUD y canjes que mantienen la integridad de los datos, y con
+el análisis obtuvimos recomendaciones concretas. Como trabajo futuro, la
+llevaríamos a una versión web. Muchas gracias, ¿tienen alguna
+pregunta?</p>
+<h3 id="orden-de-la-demo-en-vivo-diapositiva-20">Orden de la demo en
+vivo (diapositiva 20)</h3>
+<ol type="1">
+<li><strong>Participantes:</strong> alta de una empresa (el formulario
+cambia por subtipo).</li>
+<li><strong>Entregas:</strong> entrega de esa empresa con PET y cartón →
+se ven los puntos otorgados.</li>
+<li><strong>Actualizar:</strong> agregar aluminio → los puntos se
+recalculan.</li>
+<li><strong>Canjes:</strong> canjear una recompensa y luego intentar uno
+sin saldo.</li>
+<li><strong>Integridad:</strong> intentar borrar un punto de acopio con
+entregas.</li>
+<li><strong>Estadísticas:</strong> los indicadores ya incluyen la
+entrega nueva.</li>
+</ol>
+<h3 id="preguntas-probables-y-cómo-responderlas">Preguntas probables y
+cómo responderlas</h3>
+<ul>
+<li><strong>¿Por qué 20 tablas y no 15?</strong> Cada tabla sale de un
+proceso del software; las tres tablas intermedias resuelven relaciones
+de muchos a muchos y los subtipos implementan la especialización.</li>
+<li><strong>¿Qué es la especialización?</strong>
+<code>participante</code> guarda lo común y cada subtipo lo propio. Es
+total (todos tienen tipo) y disjunta (solo uno).</li>
+<li><strong>¿Por qué guardan los puntos en dos lugares?</strong> Es una
+redundancia controlada: la entrega conserva los puntos con los que se
+calculó (el valor por kilo puede cambiar) y el participante guarda su
+saldo. Se mantienen consistentes con transacciones.</li>
+<li><strong>¿Los datos son reales?</strong> Los recicladores sí (DENUE).
+Participantes y entregas son datos de ejemplo generados con un programa,
+y así se aclara en el informe.</li>
+<li><strong>¿Qué pasa si falla algo a la mitad de una entrega?</strong>
+Se hace <code>ROLLBACK</code>: no queda nada a medias.</li>
+<li><strong>¿Cómo evitan la inyección de SQL?</strong> Con
+<code>PreparedStatement</code> y parámetros <code>?</code>.</li>
+</ul>
+<h3 id="checklist-el-día-de-la-presentación">Checklist el día de la
+presentación</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>MySQL encendido (servicio
+<strong>MySQL80</strong>).</label></li>
+<li><label><input type="checkbox"></input>Ejecutar
+<code>01_estructura.sql</code> y <code>02_datos_ejemplo.sql</code> para
+empezar con datos limpios.</label></li>
+<li><label><input type="checkbox"></input>Contraseña puesta en
+<code>Conexion.java</code> y <code>PruebaConexion</code> en
+verde.</label></li>
+<li><label><input type="checkbox"></input>Aplicación abierta en IntelliJ
+(<code>Main</code>).</label></li>
+<li><label><input type="checkbox"></input>Presentación abierta en el
+navegador; el PDF de respaldo a la mano por si no hay
+internet.</label></li>
+<li><label><input type="checkbox"></input><code>analisis/analisis_circulab.html</code> abierto
+en otra pestaña.</label></li>
+</ul>
+<hr />
+<h2 id="9-para-entregar">9. Para entregar</h2>
+<ul>
+<li><strong>Informe:</strong> <code>informe/informe.pdf</code></li>
+<li><strong>Base de datos:</strong>
+<code>database/01_estructura.sql</code> y
+<code>database/02_datos_ejemplo.sql</code></li>
+<li><strong>Prototipo:</strong> la carpeta del proyecto completa (o el
+enlace de GitHub)</li>
+<li><strong>Comentario de entrega:</strong> <em>Proyecto: CircuLab QRO -
+Plataforma de acopio y reciclaje para Querétaro. Integrantes: Martínez
+Olmedo Christopher Ian; Moreno Gonzalez Uriel.</em></li>
+</ul>
+</body>
+</html>
