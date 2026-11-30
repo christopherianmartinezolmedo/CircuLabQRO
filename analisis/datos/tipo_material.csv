@@ -1,0 +1,13 @@
+material_id,categoria_id,nombre,puntos_por_kg
+1,1,PET,10.0
+2,1,PEAD (polietileno de alta densidad),8.0
+3,1,Plástico mixto,4.0
+4,2,Cartón,3.0
+5,2,Papel de oficina,4.0
+6,2,Periódico y revistas,2.0
+7,3,Vidrio transparente,2.0
+8,3,Vidrio de color,2.0
+9,4,Aluminio (latas),20.0
+10,4,Fierro y chatarra,3.0
+11,5,Aparatos electrónicos pequeños,15.0
+12,6,Aceite vegetal usado,6.0

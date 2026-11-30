@@ -1,0 +1,9 @@
+participante_id,nombre,clave_cct,nivel_educativo,numero_alumnos
+31,Escuela Primaria Josefa Ortiz de Domínguez,22EPR0101A,PRIMARIA,420
+32,Escuela Secundaria Técnica 12,22DST0012B,SECUNDARIA,680
+33,Jardín de Niños Rosario Castellanos,22DJN0203C,PREESCOLAR,150
+34,Colegio de Bachilleres Plantel 5,22ECB0005D,MEDIA SUPERIOR,1200
+35,Escuela Primaria Ignacio Pérez,22EPR0310E,PRIMARIA,390
+36,Preparatoria Norte,22EMS0021F,MEDIA SUPERIOR,950
+37,Universidad Tecnológica del Bajío (ejemplo),22ESU0007G,SUPERIOR,3100
+38,Secundaria General Felipe Carrillo Puerto,22EES0044H,SECUNDARIA,540

@@ -1,0 +1,11 @@
+punto_id,nombre,tipo_punto,colonia_id,direccion,latitud,longitud,capacidad_kg,responsable,activo
+1,Punto Limpio Centro Histórico,FIJO,1,Jardín Guerrero s/n,20.5931,-100.3925,3000.0,Laura Ríos,1
+2,Punto Limpio Carretas,FIJO,2,Av. Constituyentes 120,20.5862,-100.3711,2500.0,Hugo Salinas,1
+3,Centro de Acopio Juriquilla,FIJO,7,Blvd. Juriquilla 3100,20.7032,-100.4467,4000.0,Rosa Medina,1
+4,Punto Limpio El Pueblito,FIJO,9,Jardín Principal s/n,20.5398,-100.4434,2000.0,Iván Aguilar,1
+5,Centro de Acopio La Cañada,FIJO,11,Calle Pino Suárez 45,20.6061,-100.3258,2000.0,Marta León,1
+6,Punto Limpio San Juan del Río,FIJO,13,Av. Juárez 210,20.3887,-99.9961,3500.0,Gerardo Núñez,1
+7,Punto Limpio Tequisquiapan,FIJO,15,Calle Independencia 18,20.5208,-99.8915,1500.0,Elena Paredes,1
+8,Reciclatón Móvil Milenio,MOVIL,3,Parque Milenio III (sábados),20.6047,-100.3711,1200.0,Brigada CircuLab,1
+9,Reciclatón Móvil Zibatá,MOVIL,12,Plaza Zibatá (domingos),20.6857,-100.3297,1000.0,Brigada CircuLab,1
+10,Reciclatón Móvil Álamos,MOVIL,6,Parque Álamos (domingos),20.6077,-100.3793,1000.0,Brigada CircuLab,1
