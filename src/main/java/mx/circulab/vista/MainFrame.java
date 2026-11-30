@@ -10,6 +10,8 @@ public class MainFrame extends JFrame {
     private final EstadisticasPanel estadisticas = new EstadisticasPanel();
     private final EntregasPanel entregas = new EntregasPanel(estadisticas::cargar);
     private final PuntosAcopioPanel puntos = new PuntosAcopioPanel();
+    private final ParticipantesPanel participantes = new ParticipantesPanel(estadisticas::cargar);
+    private final CanjesPanel canjes = new CanjesPanel(estadisticas::cargar);
     private final JTabbedPane pestanas = new JTabbedPane();
 
     public MainFrame() {
@@ -44,11 +46,16 @@ public class MainFrame extends JFrame {
 
         pestanas.setName("pestanas");
         pestanas.addTab("  Entregas  ", entregas);
+        pestanas.addTab("  Participantes  ", participantes);
         pestanas.addTab("  Puntos de acopio  ", puntos);
+        pestanas.addTab("  Canjes  ", canjes);
         pestanas.addTab("  Estadísticas  ", estadisticas);
         pestanas.addChangeListener(e -> {
-            if (pestanas.getSelectedComponent() == entregas) entregas.refrescarCatalogos();
-            if (pestanas.getSelectedComponent() == estadisticas) estadisticas.cargar();
+            Component actual = pestanas.getSelectedComponent();
+            if (actual == entregas) entregas.refrescarCatalogos();
+            if (actual == participantes) participantes.cargarTabla();
+            if (actual == canjes) canjes.refrescar();
+            if (actual == estadisticas) estadisticas.cargar();
         });
         add(pestanas, BorderLayout.CENTER);
 
