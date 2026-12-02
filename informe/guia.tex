@@ -1,0 +1,491 @@
+% =====================================================================
+%  Guía paso a paso de CircuLab QRO
+%  Compilar con XeLaTeX dos o tres veces (índices).
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}\setsansfont{Times New Roman}\setmonofont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}\setsansfont{TeX Gyre Termes}\setmonofont{TeX Gyre Termes}}
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\gappto\captionsspanish{%
+  \renewcommand{\contentsname}{Índice}%
+  \renewcommand{\listtablename}{Índice de tablas}%
+  \renewcommand{\listfigurename}{Índice de figuras}%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\figurename}{Figura}%
+}
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{graphicx}
+\graphicspath{{../docs/}{../docs/capturas/}{../identidad/}{../analisis/graficas/}{./}}
+\usepackage{float}
+\usepackage{array,tabularx,booktabs,longtable}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{caption}
+\captionsetup{labelfont=bf}
+\usepackage{titlesec}
+\titleformat{\section}{\fontsize{14}{17}\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\fontsize{12}{15}\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection.}{0.6em}{}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage{listings}
+\lstset{basicstyle=\small\rmfamily, columns=fullflexible, keepspaces=true, breaklines=true,
+  frame=single, rulecolor=\color{gray!50}, backgroundcolor=\color{gray!6}, xleftmargin=4pt, xrightmargin=4pt,
+  keywordstyle=\bfseries,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Ó}{{\'O}}1 {¿}{{?`}}1 {¡}{{!`}}1}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{upqrojo}{HTML}{762335}
+\definecolor{upqazul}{HTML}{1E254A}
+\newcommand{\ruta}[1]{\texttt{#1}}
+
+\begin{document}
+
+% ====================================================================== PORTADA
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[upqrojo, line width=4pt] ([xshift=39pt, yshift=-39pt]current page.north west) rectangle ([xshift=-39pt, yshift=39pt]current page.south east);
+  \draw[upqazul, line width=6pt] ([xshift=44pt, yshift=-44pt]current page.north west) rectangle ([xshift=-44pt, yshift=44pt]current page.south east);
+  \node[anchor=north, inner sep=0] at ([yshift=-82pt]current page.north) {Universidad Politécnica de Querétaro};
+  \node[anchor=north, inner sep=0] at ([yshift=-110pt]current page.north) {Ingeniería en Datos e Inteligencia Artificial};
+  \node[anchor=north, inner sep=0] at ([yshift=-152pt]current page.north) {\includegraphics[width=170pt]{logo_upq.png}};
+  \node[anchor=north, inner sep=0, align=center, text width=430pt] at ([yshift=-352pt]current page.north)
+       {\fontsize{14}{18}\selectfont\bfseries GUÍA PASO A PASO DEL PROYECTO\\ CIRCULAB QRO};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-417pt]current page.north) {Materia:\\[-2pt] Administración de bases de datos};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-489pt]current page.north) {Grupo:\\[-2pt] IDIA 222};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-558pt]current page.north) {Integrantes:\\[-2pt] Martínez Olmedo Christopher Ian\\[-2pt] Moreno González Uriel};
+  \node[anchor=north, inner sep=0, align=center] at ([yshift=-632pt]current page.north) {Asesor:\\[-2pt] Andrea García Casas};
+  \node[anchor=north, inner sep=0] at ([yshift=-705pt]current page.north) {Fecha: diciembre de 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+\listoftables
+\listoffigures
+\clearpage
+
+% ====================================================================== 1
+\section{Propósito de esta guía}
+
+Esta guía documenta, paso a paso, cómo se desarrolló el proyecto CircuLab QRO, cómo funciona cada una de sus partes y cómo ejecutarlo en una computadora con Windows. Está escrita para que cualquiera de los integrantes del equipo pueda instalar el proyecto, demostrarlo en clase y responder preguntas sobre las decisiones de diseño.
+
+La guía se organiza en cuatro bloques. Primero se resume el proyecto. Después se explica qué se hizo y cómo se hizo, en el orden en que se trabajó. Luego se describe cómo funciona el sistema por dentro, desde la base de datos hasta la interfaz. Por último, se detallan los pasos para ejecutarlo, usarlo y localizar cada archivo.
+
+\subsection{Resumen del proyecto}
+
+CircuLab QRO es una plataforma de acopio y reciclaje para el estado de Querétaro. Conecta a quienes generan residuos reciclables (ciudadanos, escuelas y empresas) con los puntos de acopio y con las empresas recicladoras registradas en el Directorio Estadístico Nacional de Unidades Económicas (DENUE). Cada entrega se registra por material y por kilogramo, otorga puntos que se canjean por recompensas y alimenta estadísticas para la toma de decisiones. El proyecto se alinea con los Objetivos de Desarrollo Sostenible (ODS) 9, 11 y 12.
+
+\begin{table}[H]
+\centering
+\caption{El proyecto en cifras}
+\label{tab:cifras}
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{Elemento} & \textbf{Contenido} \\
+\midrule
+Base de datos & \ruta{circulab\_qro} en MySQL 8: 20 tablas, 3 vistas, 3 índices, normalizada hasta 3FN \\
+Modelo extendido & Especialización total y disjunta de \ruta{participante} en ciudadano, escuela y empresa \\
+Prototipo & Java 17, Swing, JDBC y Maven: 3 CRUD completos, módulo de canjes y estadísticas \\
+Datos & 30 recicladores reales del DENUE y datos de ejemplo (45 participantes, 323 entregas) \\
+Análisis de datos & Cuaderno de Jupyter con pandas y Matplotlib, con versión en HTML \\
+Entregables & Informe, MER en PDF, scripts SQL, prototipo, presentación y esta guía \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ====================================================================== 2
+\section{Qué se hizo y cómo se hizo}
+
+\subsection{Paso 1: definición del proyecto}
+
+\begin{enumerate}
+  \item \textbf{Lectura de los lineamientos.} Se revisó el documento del proyecto final para identificar los requisitos: un problema real vinculado con los ODS 9, 11, 12 o 15; una base de datos propia de al menos quince tablas; MER y EER; un prototipo con al menos un CRUD; identidad visual; e informe con formato establecido.
+  \item \textbf{Comparación de propuestas.} Se plantearon dos ideas: CircuLab QRO (reciclaje) y Raíz Viva (reforestación). Se eligió CircuLab QRO porque atiende tres ODS, tiene un vínculo directo con la industria del reciclaje y sus fuentes de datos son tabulares, por lo que se pueden cargar en una base de datos con facilidad.
+  \item \textbf{Análisis de datos para justificar el problema.} Se consultaron tres fuentes oficiales:
+  \begin{itemize}
+    \item INEGI, Censos Económicos 2024: el 75.2~\% de las unidades económicas envía sus residuos al relleno sanitario y solo el 19.6~\% los entrega a empresas especializadas.
+    \item Data México (Secretaría de Economía): 1,766 unidades económicas en el subsector 562, manejo de residuos.
+    \item DENUE: la búsqueda «reciclaje Querétaro» devolvió 30 establecimientos en el estado, que se guardaron en \ruta{datos/denue\_recicladores\_qro.csv}.
+  \end{itemize}
+  La conclusión fue que existen generadores de residuos y empresas que los compran, pero no un sistema que los conecte y que mida lo que se recupera.
+\end{enumerate}
+
+\subsection{Paso 2: diseño de la base de datos}
+
+\begin{enumerate}
+  \item \textbf{Identificación de entidades a partir de los procesos.} Cada proceso del software dio origen a sus entidades: el registro de participantes (participante y sus subtipos), la administración de puntos de acopio (punto, horario y materiales aceptados), el registro de entregas (entrega y su detalle), la logística (lote, recolección, reciclador y vehículo), los incentivos (recompensa y canje) y la ubicación (municipio y colonia). El resultado fueron 20 entidades.
+  \item \textbf{Relaciones y cardinalidades.} Se definieron las relaciones 1:N (un participante realiza muchas entregas), 1:1 (un lote se recolecta una sola vez) y M:N (una entrega contiene muchos materiales). Las tres relaciones de muchos a muchos se resolvieron con tablas intermedias que guardan un atributo propio: \ruta{detalle\_entrega} (peso), \ruta{punto\_material} y \ruta{reciclador\_material} (precio).
+  \item \textbf{Normalización.} Se verificaron las tres formas normales:
+  \begin{itemize}
+    \item \textbf{1FN:} no hay listas en una columna; los materiales de una entrega son filas de \ruta{detalle\_entrega} y los horarios son filas de \ruta{horario\_punto}.
+    \item \textbf{2FN:} en las tablas con llave compuesta, cada atributo depende de la llave completa (el peso depende de la entrega y del material).
+    \item \textbf{3FN:} no hay dependencias transitivas; el municipio no se repite en participantes ni puntos, porque se obtiene a través de la colonia.
+  \end{itemize}
+  \item \textbf{Especialización (EER).} La entidad \ruta{participante} guarda los datos comunes y se especializa en \ruta{ciudadano}, \ruta{escuela} y \ruta{empresa}. Es total, porque todo participante tiene un tipo, y disjunta, porque solo puede tener uno. Se implementó con una tabla por subtipo que usa la misma llave como primaria y foránea.
+  \item \textbf{Restricciones.} Se definieron llaves primarias y foráneas, restricciones \ruta{UNIQUE} (correo, clave CCT, RFC, placas), \ruta{CHECK} (pesos mayores que cero, puntos no negativos, código postal de cinco dígitos, horarios válidos), campos \ruta{ENUM} y acciones referenciales (\ruta{CASCADE}, \ruta{RESTRICT} y \ruta{SET NULL}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{MER_completo.pdf}
+\caption{MER completo de la base de datos \ruta{circulab\_qro}}
+\label{fig:mer}
+\end{figure}
+
+\subsection{Paso 3: construcción de la base de datos}
+
+\begin{enumerate}
+  \item Se escribió el script \ruta{database/01\_estructura.sql}, que crea la base \ruta{circulab\_qro} con el motor InnoDB y el conjunto de caracteres utf8mb4, sus 20 tablas, 3 índices y 3 vistas.
+  \item Se programó \ruta{scripts/generar\_datos.py}, que produce \ruta{database/02\_datos\_ejemplo.sql}. Usa los 18 municipios de Querétaro con su clave INEGI, los 30 recicladores del DENUE y datos sintéticos con semilla fija, de modo que siempre genera los mismos registros.
+  \item Se escribieron diez consultas de ejemplo en \ruta{database/03\_consultas.sql}: agregaciones, combinaciones de tres y cuatro tablas, \ruta{LEFT JOIN}, subconsultas con \ruta{NOT EXISTS}, \ruta{GROUP\_CONCAT} y vistas.
+  \item Los tres scripts se probaron en el modo estricto que MySQL 8 usa por defecto (\ruta{ONLY\_FULL\_\allowbreak GROUP\_BY} y \ruta{STRICT\_TRANS\_\allowbreak TABLES}) y se ejecutaron sin errores.
+\end{enumerate}
+
+\subsection{Paso 4: diagramas MER y EER}
+
+Para garantizar que los diagramas y el script coincidieran, los diagramas no se dibujaron a mano. El programa \ruta{scripts/diagramas.py} se conecta a la base ya creada, lee sus tablas, columnas y llaves foráneas, y genera con Graphviz el MER completo, el MER por módulos en notación de Chen y el EER. Del mismo modo, \ruta{scripts/tablas\_mer.py} genera la tabla de entidades del documento del MER y se detiene con un error si alguna tabla no coincide.
+
+\subsection{Paso 5: desarrollo del prototipo en Java}
+
+\begin{enumerate}
+  \item Se tomó como referencia la estructura del proyecto GameZone de la materia: proyecto Maven, interfaz con Swing y conexión con JDBC mediante el conector \ruta{mysql-connector-j}.
+  \item El código se organizó en cuatro paquetes: \ruta{conexion}, \ruta{modelo}, \ruta{dao} y \ruta{vista} (sección~\ref{sec:arquitectura}).
+  \item Se construyeron cinco pestañas: Entregas, Participantes y Puntos de acopio (CRUD completos), Canjes y Estadísticas.
+  \item Se aplicó la identidad visual del proyecto: logotipo en el encabezado, paleta de colores en botones y tablas, y mensajes en español.
+\end{enumerate}
+
+\subsection{Paso 6: pruebas y evidencias}
+
+El prototipo se ejecutó en una pantalla virtual y se recorrió cada operación del CRUD: alta, consulta, actualización y eliminación de entregas y de participantes, alta de un punto de acopio, intentos de eliminación bloqueados por la integridad referencial, un canje exitoso, un canje rechazado por saldo insuficiente y la cancelación de un canje. De cada paso se tomó una captura, guardada en \ruta{docs/capturas/}. Al final se verificó con una consulta SQL que el saldo de puntos de todos los participantes coincidiera con sus entregas y canjes, sin encontrar inconsistencias.
+
+\subsection{Paso 7: análisis de datos}
+
+Se elaboró un cuaderno de Jupyter (\ruta{analisis/analisis\_circulab.ipynb}) con Python, pandas y Matplotlib. Se conecta a MySQL mediante SQLAlchemy y PyMySQL; si no hay conexión, utiliza una copia de la base en archivos CSV. Tiene dos partes: la primera dimensiona el problema con los datos oficiales y la segunda analiza la operación registrada. Se exportó también a HTML para poder consultarlo sin instalar nada.
+
+\subsection{Paso 8: informe, presentación y entregables}
+
+El informe se redactó en LaTeX con el formato solicitado (portada institucional, índices, Times New Roman, interlineado 1.15, márgenes de 2~cm y referencias APA 7). Por último, se preparó la presentación para la clase y esta guía.
+
+% ====================================================================== 3
+\section{Cómo funciona el sistema}
+
+\subsection{Arquitectura}
+\label{sec:arquitectura}
+
+El prototipo sigue una arquitectura por capas (Figura~\ref{fig:arquitectura}). Cada capa solo se comunica con la siguiente, lo que facilita entender y modificar el código.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=7mm, every node/.style={font=\small},
+  capa/.style={draw=upqazul, line width=1pt, rounded corners=4pt, fill=upqazul!6, minimum width=10.5cm, minimum height=1.25cm, align=center},
+  flecha/.style={-{Stealth[length=3mm]}, line width=1pt, upqrojo}]
+\node[capa] (v) {\textbf{Vista} (\texttt{vista})\\ Ventanas y formularios Swing: MainFrame, EntregasPanel, ParticipantesPanel, …};
+\node[capa, below=of v] (d) {\textbf{Acceso a datos} (\texttt{dao})\\ Sentencias SQL con PreparedStatement y transacciones};
+\node[capa, below=of d] (m) {\textbf{Modelo} (\texttt{modelo})\\ Clases de datos: Participante, Entrega, DetalleEntrega, PuntoAcopio};
+\node[capa, below=of m] (c) {\textbf{Conexión} (\texttt{conexion})\\ URL, usuario y contraseña de MySQL};
+\node[capa, below=of c, draw=upqrojo, fill=upqrojo!6] (b) {\textbf{MySQL 8}: base de datos \texttt{circulab\_qro}};
+\draw[flecha] (v) -- (d); \draw[flecha] (d) -- (m); \draw[flecha] (m) -- (c); \draw[flecha] (c) -- (b);
+\end{tikzpicture}
+\caption{Capas del prototipo}
+\label{fig:arquitectura}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Clases principales del prototipo}
+\label{tab:clases}
+\small
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
+\toprule
+\textbf{Paquete} & \textbf{Clase} & \textbf{Responsabilidad} \\
+\midrule
+\texttt{mx.circulab} & Main & Arranca la aplicación con la configuración regional en español. \\
+\texttt{conexion} & Conexion & Abre la conexión JDBC a \texttt{circulab\_qro}. \\
+ & PruebaConexion & Comprueba que la aplicación llega a la base de datos. \\
+\texttt{modelo} & Participante, Entrega, DetalleEntrega, PuntoAcopio & Representan los datos que viajan entre la vista y la base. \\
+\texttt{dao} & EntregaDAO & CRUD de entregas con cálculo de puntos en transacción. \\
+ & ParticipanteDAO & CRUD del supertipo y del subtipo en una transacción. \\
+ & PuntoAcopioDAO & CRUD de puntos de acopio. \\
+ & CanjeDAO & Registro y cancelación de canjes con bloqueo de filas. \\
+ & CatalogoDAO, EstadisticaDAO & Listas desplegables y consultas para las estadísticas. \\
+\texttt{vista} & MainFrame y paneles & Interfaz de cada pestaña. \\
+ & Estilo, GraficaBarras & Colores de la marca y gráficas dibujadas con Java2D. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Flujo de una entrega}
+
+Registrar una entrega es la operación más completa del sistema, porque modifica tres tablas a la vez. Cuando el usuario presiona \textbf{Guardar}:
+
+\begin{enumerate}
+  \item La vista valida los datos del formulario: que haya al menos un material, que los pesos sean mayores que cero y que la fecha no esté en el futuro.
+  \item \ruta{EntregaDAO} abre una transacción con \ruta{setAutoCommit(false)}.
+  \item Comprueba, con la tabla \ruta{punto\_material}, que el punto de acopio acepte cada material.
+  \item Calcula los puntos: la suma del peso de cada material por sus puntos por kilogramo.
+  \item Inserta la entrega, recupera su identificador generado e inserta cada renglón del detalle.
+  \item Suma los puntos al saldo del participante.
+  \item Confirma la transacción con \ruta{commit()}. Si cualquier paso falla, ejecuta \ruta{rollback()} y la base queda exactamente como estaba.
+\end{enumerate}
+
+El siguiente fragmento corresponde al método que realiza este proceso:
+
+\begin{lstlisting}[language=Java]
+public int insertar(Entrega e) throws SQLException {
+    try (Connection cn = Conexion.obtenerConexion()) {
+        cn.setAutoCommit(false);                       // inicia la transacción
+        try {
+            validarMaterialesAceptados(cn, e);         // ¿el punto acepta el material?
+            int puntos = calcularPuntos(cn, e.getDetalles());
+            // INSERT INTO entrega (...) VALUES (?, ?, ?, ?, ?)
+            ...
+            insertarDetalle(cn, nuevoId, e.getDetalles());
+            ajustarPuntos(cn, e.getParticipanteId(), puntos);
+            cn.commit();                               // todo se guarda junto
+            return puntos;
+        } catch (SQLException ex) {
+            cn.rollback();                             // o no se guarda nada
+            throw ex;
+        }
+    }
+}
+\end{lstlisting}
+
+Al \textbf{actualizar} una entrega, el sistema resta los puntos que había otorgado, reemplaza el detalle y suma los nuevos. Al \textbf{eliminarla}, descuenta los puntos y la base borra el detalle en cascada. Si el participante ya había canjeado esos puntos, la restricción \ruta{CHECK (puntos\_acumulados >= 0)} impide que su saldo quede negativo y la operación se revierte.
+
+\subsection{La especialización en el CRUD de participantes}
+
+El formulario de participantes tiene dos partes: los datos generales del supertipo y los datos del subtipo. Al cambiar el tipo, el panel derecho muestra los campos correspondientes. Al guardar, \ruta{ParticipanteDAO} inserta primero en \ruta{participante}, obtiene su identificador y luego inserta en \ruta{ciudadano}, \ruta{escuela} o \ruta{empresa} con esa misma llave, todo en una transacción. Si se cambia el tipo de un participante existente, se elimina el registro del subtipo anterior y se crea el nuevo, lo que respeta la regla de especialización disjunta.
+
+\subsection{Canjes y control de concurrencia}
+
+Para registrar un canje, \ruta{CanjeDAO} bloquea la fila del participante y la de la recompensa con \ruta{SELECT \dots{} FOR UPDATE}. Así, si dos personas intentan canjear al mismo tiempo, una espera a que la otra termine. Después valida que el participante esté activo, que su saldo alcance y que haya piezas disponibles; inserta el canje, descuenta los puntos y reduce el stock. Cancelar un canje hace lo contrario.
+
+\subsection{Integridad referencial}
+
+Las llaves foráneas protegen la información sin necesidad de código adicional:
+
+\begin{itemize}
+  \item \textbf{RESTRICT:} no se puede eliminar un participante o un punto de acopio que tenga entregas. El programa muestra un mensaje que explica el motivo y sugiere desmarcarlo como activo.
+  \item \textbf{CASCADE:} al eliminar una entrega se borra su detalle; al eliminar un participante sin historial se borra su registro de subtipo.
+  \item \textbf{SET NULL:} si se elimina un vehículo, sus recolecciones se conservan sin vehículo asignado.
+\end{itemize}
+
+\subsection{Estadísticas}
+
+La pestaña de estadísticas consulta tres vistas de la base de datos: \ruta{v\_kg\_por\_\allowbreak material}, \ruta{v\_kg\_por\_\allowbreak municipio} y \ruta{v\_participante\_\allowbreak nombre}. Con ellas calcula los indicadores generales, los kilogramos por categoría y por mes, el acopio por municipio y los diez participantes con mayor aportación. Las gráficas se dibujan con Java2D, sin bibliotecas externas.
+
+\subsection{Seguridad de las consultas}
+
+Todas las consultas usan \ruta{PreparedStatement} con parámetros (\ruta{?}). Los datos que escribe el usuario nunca se concatenan dentro del texto SQL, lo que evita la inyección de SQL.
+
+% ====================================================================== 4
+\section{Cómo ejecutar el proyecto}
+
+\subsection{Requisitos}
+
+\begin{table}[H]
+\centering
+\caption{Programas necesarios}
+\label{tab:requisitos}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+\textbf{Programa} & \textbf{Uso} \\
+\midrule
+MySQL Server 8 y MySQL Workbench & Crear y consultar la base de datos. \\
+IntelliJ IDEA & Abrir y ejecutar el prototipo en Java. \\
+JDK 17 o superior & Compilar el programa; IntelliJ puede descargarlo. \\
+Anaconda (Jupyter) & Ejecutar el análisis de datos; para solo verlo basta el archivo HTML. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Crear la base de datos en MySQL Workbench}
+
+\begin{enumerate}
+  \item Abrir MySQL Workbench y entrar a la conexión local con la contraseña de MySQL.
+  \item En el menú \textbf{File > Open SQL Script}, abrir \ruta{database/01\_estructura.sql}.
+  \item Presionar el botón del rayo (\textbf{Execute}). Debe terminar sin errores en el panel \textit{Output}. El script inicia con \ruta{DROP DATABASE IF EXISTS}, por lo que, si la base ya existía, la vuelve a crear desde cero.
+  \item Abrir y ejecutar de la misma forma \ruta{database/02\_datos\_ejemplo.sql}.
+  \item En el panel \textit{Schemas}, dar clic derecho y elegir \textbf{Refresh All}; aparecerá \ruta{circulab\_qro} con sus tablas.
+  \item Opcional: ejecutar \ruta{database/03\_consultas.sql} para ver los resultados de las consultas de ejemplo.
+\end{enumerate}
+
+Para generar el diagrama EER dentro de Workbench, se usa el menú \textbf{Database > Reverse Engineer}, se elige la conexión y el esquema \ruta{circulab\_qro}, y se continúa con \textit{Next} hasta el final.
+
+\subsection{Abrir y ejecutar el prototipo en IntelliJ IDEA}
+
+\begin{enumerate}
+  \item En IntelliJ, elegir \textbf{File > Open} y seleccionar la carpeta \ruta{CircuLabQRO}, la que contiene \ruta{pom.xml}.
+  \item Aceptar \textbf{Trust Project} y cargarlo como proyecto Maven. Esperar a que se descargue la dependencia \ruta{mysql-connector-j}.
+  \item Abrir \ruta{src/main/java/mx/circulab/conexion/Conexion.java} y escribir la contraseña de MySQL en la constante \ruta{PASSWORD} (y el usuario en \ruta{USUARIO}, si no es \ruta{root}). No se debe subir la contraseña a GitHub.
+  \item Ejecutar \ruta{PruebaConexion} con el botón verde. Debe mostrar «Conexión exitosa a: circulab\_qro».
+  \item Ejecutar \ruta{Main}. Se abre la ventana de CircuLab QRO.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Errores frecuentes y su solución}
+\label{tab:errores}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.2cm} Y@{}}
+\toprule
+\textbf{Mensaje} & \textbf{Causa y solución} \\
+\midrule
+Access denied for user 'root' & La contraseña de \ruta{Conexion.java} no coincide con la de MySQL. \\
+Communications link failure & MySQL está apagado. En Windows, abrir \textit{Servicios} e iniciar \textit{MySQL80}. \\
+Unknown database 'circulab\_qro' & Falta ejecutar \ruta{01\_estructura.sql}. \\
+Clases en rojo o sin \ruta{java.sql} & Configurar JDK 17 en \textit{File > Project Structure} y recargar Maven desde \ruta{pom.xml}. \\
+Acentos incorrectos en los datos & Volver a ejecutar los scripts desde Workbench; ya incluyen \ruta{SET NAMES utf8mb4}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ====================================================================== 5
+\section{Cómo usar el prototipo}
+
+\subsection{Entregas}
+
+Se elige el participante, el punto de acopio y la fecha. En el recuadro de materiales se selecciona un material, se escribe su peso y se presiona \textbf{+ Agregar}; se repite para cada material. Con \textbf{Guardar} se registra la entrega y aparece el número de puntos otorgados. Para modificar una entrega se da clic en su fila, se cambian los datos y se presiona \textbf{Actualizar}; para borrarla se usa \textbf{Eliminar}. La búsqueda filtra por participante o por punto.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{05_update_formulario.png}
+\caption{Pestaña Entregas durante la actualización de una entrega}
+\label{fig:entregas}
+\end{figure}
+
+\subsection{Participantes}
+
+Se elige el tipo de participante y el formulario muestra los campos de ese subtipo: nombre y apellidos para un ciudadano, clave CCT y nivel para una escuela, o razón social, RFC y giro para una empresa. El sistema valida el correo, el teléfono de diez dígitos, la clave CCT y el formato del RFC; los valores repetidos los rechaza la base de datos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{17_participantes_create.png}
+\caption{Pestaña Participantes durante el alta de una empresa}
+\label{fig:participantes}
+\end{figure}
+
+\subsection{Puntos de acopio, canjes y estadísticas}
+
+\begin{itemize}
+  \item \textbf{Puntos de acopio:} alta, modificación y baja de puntos fijos y móviles, con capacidad y coordenadas. Un punto con entregas no se puede eliminar; se marca como inactivo.
+  \item \textbf{Canjes:} se elige un participante (se muestra su saldo) y una recompensa (se muestra su costo y stock) y se presiona \textbf{Registrar canje}. Con \textbf{Cancelar canje seleccionado} se devuelven los puntos y la pieza.
+  \item \textbf{Estadísticas:} indicadores generales, gráficas por categoría y por mes, acopio por municipio y los diez participantes con mayor aportación.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{15_estadisticas.png}
+\caption{Pestaña Estadísticas}
+\label{fig:estadisticas}
+\end{figure}
+
+\subsection{Consultar el análisis de datos}
+
+\begin{itemize}
+  \item \textbf{Solo verlo:} abrir \ruta{analisis/analisis\_circulab.html} con doble clic; se abre en el navegador con todas las gráficas.
+  \item \textbf{Ejecutarlo:} abrir Anaconda Navigator y después Jupyter Notebook; entrar a la carpeta \ruta{analisis} y abrir \ruta{analisis\_circulab.ipynb}. La primera vez, instalar los conectores desde Anaconda Prompt con \ruta{pip install sqlalchemy pymysql}. Escribir la contraseña de MySQL en la variable \ruta{PASSWORD} y elegir \textbf{Run All}. Si no hay conexión, el cuaderno usa los archivos CSV de la carpeta \ruta{analisis/datos}.
+\end{itemize}
+
+% ====================================================================== 6
+\section{Ubicación de los archivos}
+
+\begingroup
+\small
+\setstretch{1.0}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\caption{Contenido de la carpeta del proyecto}\label{tab:carpetas}\\
+\toprule
+\textbf{Ruta} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ruta} & \textbf{Contenido} \\
+\midrule
+\endhead
+\ruta{informe/informe.pdf} & Informe final del proyecto. \\
+\ruta{informe/guia.pdf} & Esta guía. \\
+\ruta{PADB/} & Entrega del MER en PDF y del script de estructura. \\
+\ruta{database/} & Scripts de estructura, datos de ejemplo y consultas. \\
+\ruta{src/main/java/mx/circulab/} & Código fuente del prototipo en Java. \\
+\ruta{pom.xml} & Configuración de Maven y dependencia del conector de MySQL. \\
+\ruta{analisis/} & Cuaderno de Jupyter, versión HTML, gráficas y copia de la base en CSV. \\
+\ruta{docs/} & Diagramas MER y EER, y capturas de evidencia del CRUD. \\
+\ruta{identidad/} & Logotipo, isotipo y paleta de colores. \\
+\ruta{datos/} & Recicladores de Querétaro obtenidos del DENUE. \\
+\ruta{scripts/} & Programas en Python que generan los datos, los diagramas y el cuaderno de análisis. \\
+\ruta{presentacion/} & Presentación del proyecto. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+El repositorio completo está disponible en \url{https://github.com/christopherianmartinezolmedo/CircuLabQRO}.
+
+\begingroup
+\small
+\setstretch{1.0}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{10cm}@{}}
+\caption{Dónde se cumple cada requisito del proyecto}\label{tab:requisitos-proy}\\
+\toprule
+\textbf{Requisito} & \textbf{Dónde se cumple} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Requisito} & \textbf{Dónde se cumple} \\
+\midrule
+\endhead
+Problema real alineado a los ODS & Informe, sección 3; análisis de datos, parte 1 \\
+Análisis de conjuntos de datos & INEGI, Data México y DENUE; informe, secciones 3 y 9 \\
+Base de datos de al menos 15 tablas & 20 tablas en \ruta{database/01\_estructura.sql} \\
+MER y EER & Informe, sección 5; \ruta{PADB/MER\_CircuLabQRO.pdf}; \ruta{docs/EER.pdf} \\
+Prototipo con CRUD & Tres CRUD completos y módulo de canjes en \ruta{src/} \\
+Identidad del proyecto & Informe, sección 2; carpeta \ruta{identidad/} \\
+Historias de usuario & Informe, sección 4 \\
+Ejemplos de consultas SQL & \ruta{database/03\_consultas.sql}; informe, sección 7 \\
+Evidencias del CRUD & \ruta{docs/capturas/}; informe, sección 6 \\
+Estadísticas & Pestaña Estadísticas; informe, secciones 8 y 9 \\
+Viabilidad e impacto & Informe, secciones 10 y 11 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+% ====================================================================== Referencias
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+
+\begingroup
+\setlength{\parindent}{-1.27cm}
+\setlength{\leftskip}{1.27cm}
+\setlength{\parskip}{8pt}
+
+Instituto Nacional de Estadística y Geografía. (s.f.). \textit{Directorio Estadístico Nacional de Unidades Económicas (DENUE)} [Base de datos]. Recuperado el 30 de noviembre de 2026, de \url{https://www.inegi.org.mx/app/mapa/denue/}
+
+Instituto Nacional de Estadística y Geografía. (2026). \textit{Estadísticas a propósito del medio ambiente} [Comunicado de prensa núm. 30/26]. \url{https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2026/EAP_medioamb_26.pdf}
+
+Secretaría de Economía. (2026). \textit{Manejo de residuos y servicios de remediación (subsector 562)}. Data México. \url{https://www.economia.gob.mx/datamexico/es/profile/industry/waste-management-and-remediation-services}
+
+\endgroup
+
+\end{document}
